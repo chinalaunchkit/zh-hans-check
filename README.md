@@ -76,12 +76,6 @@ jobs:
       - run: npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json
 ```
 
-Plain text also works, one string per line:
-
-```bash
-npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
-```
-
 ## What it checks
 
 - **Missing / extra keys** (high / warning, JSON and YAML) — keys absent from the
