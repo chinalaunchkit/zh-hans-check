@@ -1,0 +1,4 @@
+Welcome, {name}! You have %d new messages.
+Settings
+Your order has been shipped.
+Delete account
