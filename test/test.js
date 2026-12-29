@@ -33,3 +33,27 @@ assert.ok(!r.some(i=>i.sev==='high'),'python/ruby/dollar placeholders ok');
 r=check('Version 1.0 is ready','版本 1.0 已就绪。');
 assert.strictEqual(r.length,0,'version number no false positive');
 console.log('v0.2 tests passed.');
+// --- v0.3 additions: expanded Traditional table + YAML ---
+const {checkYaml,parseYaml}=require('../lib.js');
+// newly covered Traditional characters (not in the old 903 table)
+for(const t of ['場地','財務','手冊','測試','側面','採購','滄桑','廁所','擋住','檔案','蕩漾','紡織','槓桿']){
+  r=check('x',t);
+  assert.ok(r.some(i=>i.msg.includes('Traditional')),t+' flagged as Traditional');
+}
+// false positives: valid Simplified text must not be flagged
+for(const t of ['社区端正廉洁','淹没耀眼的螃蟹','障碍','著名','瞭望','乾隆','慰藉','哪吒','姊妹','跌跤','大阪','苎麻','俱全','设置已经完成。','欢迎回来，请查收。']){
+  r=check('x',t);
+  assert.ok(!r.some(i=>i.msg.includes('Traditional')),t+' not flagged');
+}
+// YAML: nested, quoted, block scalar, locale root stripping, missing key
+const enY='en:\n  app:\n    title: "Welcome, {name}"\n    settings: Settings\n    delete: Delete account\n  greeting: |\n    Hello there\n    Welcome back\n';
+const zhY='zh-CN:\n  app:\n    title: "欢迎，{user}"\n    settings: 設置\n  greeting: |\n    你好\n    欢迎回来\n';
+r=checkYaml(enY,zhY);
+assert.ok(r.some(i=>i.msg.includes('missing key')),'yaml missing key');
+assert.ok(r.some(i=>i.msg.includes('placeholder mismatch')),'yaml placeholder');
+assert.ok(r.some(i=>i.msg.includes('Traditional')),'yaml traditional');
+assert.strictEqual(r.coverage,75,'yaml coverage 3/4');
+assert.deepStrictEqual(parseYaml("a: 'it''s ok'\nb: [one, two]\nc: &x 锚点\nd: *x\n"),{a:"it's ok",b:['one','two'],c:'锚点',d:'锚点'});
+r=checkYaml('en:\n  a: Hello {name}\n','zh-CN:\n  a: 你好 {name}。\n');
+assert.strictEqual(r.length,0,'yaml clean pair');
+console.log('v0.3 tests passed.');
