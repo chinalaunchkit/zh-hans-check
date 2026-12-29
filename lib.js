@@ -5,33 +5,71 @@ function placeholders(s){
  const out=[];let x=s.replace(/%%/g,"");
  x=x.replace(/\$\{\s*([A-Za-z0-9_.-]+)[^}]*\}/g,(m,n)=>{out.push("${"+n+"}");return " "});
  x=x.replace(/\{\{\s*([A-Za-z0-9_.-]+)[^}]*\}\}/g,(m,n)=>{out.push("{{"+n+"}}");return " "});
+ x=x.replace(/%\{\s*([A-Za-z0-9_.-]+)\s*\}/g,(m,n)=>{out.push("%{"+n+"}");return " "});
+ x=x.replace(/%\(([A-Za-z0-9_.-]+)\)[sdif]/g,(m,n)=>{out.push("%("+n+")");return " "});
  x=x.replace(/\{\s*([A-Za-z0-9_.-]+)(?:\s*,[^}]*)?\}/g,(m,n)=>{out.push("{"+n+"}");return " "});
  x=x.replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,m=>{out.push(m);return " "});
  x.replace(/(?:^|[^A-Za-z0-9_]):([A-Za-z_][A-Za-z0-9_]*)/g,(m,n)=>{out.push(":"+n);return m});
+ x.replace(/\$([A-Za-z_][A-Za-z0-9_]*)/g,(m,n)=>{out.push("$"+n);return m});
  return out.sort().join(" ")}
+function htmlTags(s){return (s.match(/<\/?([A-Za-z][A-Za-z0-9-]*)/g)||[]).map(x=>x.replace(/[<>/]/g,"").toLowerCase()).sort().join(" ")}
 function trimLines(a){while(a.length&&!a[a.length-1].trim())a.pop();return a}
-function check(srcText,tgtText){
+const OKWORDS=new Set(["app","pdf","api","url","ok","ai","ios","android","windows","mac","macos","google","apple","microsoft","wifi","usb","html","css","json","csv","id","ip","tv","pc","qr","sms","email","github","youtube","facebook","instagram","twitter","linkedin","whatsapp","wechat","alipay","paypal","stripe","visa","mastercard","pro","plus","max","mini","ultra","lite","beta","alpha","vip","gps","nfc","bluetooth","hdmi","cpu","gpu","ram","ssd","led","oled","usb-c","type-c","wi-fi","e-mail","online","offline","web","http","https","www","com","net","org","io","ai-powered"]);
+function checkPair(s,t,label,issues,allow){
+  if(s.trim()&&!t.trim()){issues.push({sev:"high",msg:`${label}: missing translation for "${s.trim()}"`});return}
+  if(!t.trim())return;
+  if(s.trim()&&placeholders(s)!==placeholders(t))issues.push({sev:"high",msg:`${label}: placeholder mismatch — source [${placeholders(s)||"none"}], translation [${placeholders(t)||"none"}]. This can break formatting at runtime.`});
+  if(s.trim()&&htmlTags(s)!==htmlTags(t))issues.push({sev:"medium",msg:`${label}: HTML tag mismatch — source [${htmlTags(s)||"none"}], translation [${htmlTags(t)||"none"}].`});
+  if(s.trim()&&s.trim()===t.trim()&&/[A-Za-z]{3,}/.test(s)&&/\s/.test(s.trim()))issues.push({sev:"medium",msg:`${label}: translation is identical to source — possibly untranslated: "${s.trim()}"`});
+  const nl=x=>(x.match(/\\n|\n/g)||[]).length;
+  if(s&&nl(s)!==nl(t))issues.push({sev:"medium",msg:`${label}: line-break count differs — source ${nl(s)}, translation ${nl(t)}.`});
+  if(s&&((/^\s/.test(s)!==/^\s/.test(t))||(/\s$/.test(s)!==/\s$/.test(t))))issues.push({sev:"low",msg:`${label}: leading/trailing whitespace differs from source.`});
+  const trad=[...new Set([...t].filter(c=>TRADSET.has(c)))];
+  if(trad.length)issues.push({sev:"medium",msg:`${label}: Traditional Chinese character(s) in Simplified text: ${trad.join(" ")}`});
+  if(/[\u4e00-\u9fff][,.!?;:]/.test(t))issues.push({sev:"low",msg:`${label}: half-width punctuation after Chinese text — use full-width ，。！？`});
+  const stripped=t.replace(/https?:\/\/\S+/g,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\$\{[^}]*\}/g,"").replace(/\{\{[^}]*\}\}/g,"").replace(/%\{[^}]*\}/g,"").replace(/%\([^)]*\)[sdif]/g,"").replace(/\{[^}]*\}/g,"").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,"").replace(/<[^>]+>/g,"").replace(/\$[A-Za-z_][A-Za-z0-9_]*/g,"");
+  const eng=(stripped.match(/[A-Za-z][A-Za-z-]{1,}/g)||[]).filter(w=>!OKWORDS.has(w.toLowerCase())&&!allow.has(w.toLowerCase()));
+  if(eng.length)issues.push({sev:"medium",msg:`${label}: possible untranslated English residue: ${[...new Set(eng)].join(", ")}`});
+}
+function check(srcText,tgtText,opts={}){
+ const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
  const src=trimLines(srcText.split("\n")), tgt=trimLines(tgtText.split("\n"));
  let issues=[];
  if(!tgt.some(x=>x.trim()))return [{sev:"prompt",msg:"No translation strings found — nothing to check."}];
  if(!src.some(x=>x.trim()))issues.push({sev:"warning",msg:"No source strings — placeholder and consistency checks skipped; translation scanned only."});
  else if(src.length!==tgt.length)issues.push({sev:"warning",msg:`Line counts differ — ${src.length} source vs ${tgt.length} translation. Lines are compared in order.`});
  const n=Math.max(src.length,tgt.length);
- for(let i=0;i<n;i++){
-  const s=src[i]||"", t=tgt[i]||"";
-  if(s.trim()&&!t.trim()){issues.push({sev:"high",msg:`Line ${i+1}: missing translation for "${s.trim()}"`});continue}
-  if(!t.trim())continue;
-  if(s.trim()&&placeholders(s)!==placeholders(t))issues.push({sev:"high",msg:`Line ${i+1}: placeholder mismatch — source [${placeholders(s)||"none"}], translation [${placeholders(t)||"none"}]. This can break formatting at runtime.`});
-  const trad=[...new Set([...t].filter(c=>TRADSET.has(c)))];
-  if(trad.length)issues.push({sev:"medium",msg:`Line ${i+1}: Traditional Chinese character(s) in Simplified text: ${trad.join(" ")}`});
-  if(/[\u4e00-\u9fff][,.!?;:]/.test(t))issues.push({sev:"low",msg:`Line ${i+1}: half-width punctuation after Chinese text — use full-width ，。！？`});
-  const stripped=t.replace(/https?:\/\/\S+/g,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\$\{[^}]*\}/g,"").replace(/\{\{[^}]*\}\}/g,"").replace(/\{[^}]*\}/g,"").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,"").replace(/<[^>]+>/g,"");
-  const OK=new Set(["app","pdf","api","url","ok","ai","ios","android","windows","mac","google","apple","microsoft","wifi","usb","html","css","json","csv","id","ip","tv","pc","qr","sms","email"]);
-  const eng=(stripped.match(/[A-Za-z]{2,}/g)||[]).filter(w=>!OK.has(w.toLowerCase()));
-  if(eng.length)issues.push({sev:"medium",msg:`Line ${i+1}: possible untranslated English residue: ${eng.join(", ")}`});
- }
+ for(let i=0;i<n;i++)checkPair(src[i]||"",tgt[i]||"",`Line ${i+1}`,issues,allow);
  const seen={};
  src.forEach((s,i)=>{const k=s.trim(),t=(tgt[i]||"").trim();if(k&&t){if(seen[k]&&seen[k]!==t)issues.push({sev:"medium",msg:`Inconsistent translation for "${k}": "${seen[k]}" vs "${t}".`});else if(!seen[k])seen[k]=t}});
  return issues;
 }
-module.exports={check,placeholders};
+function flatten(obj,prefix="",out={}){
+ for(const [k,v] of Object.entries(obj)){
+  const key=prefix?prefix+"."+k:k;
+  if(v&&typeof v==="object"&&!Array.isArray(v))flatten(v,key,out);
+  else out[key]=Array.isArray(v)?v.join("\n"):String(v==null?"":v);
+ }
+ return out;
+}
+function checkJson(srcText,tgtText,opts={}){
+ const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
+ let src,tgt;
+ try{src=flatten(JSON.parse(srcText))}catch(e){return [{sev:"high",msg:"Source JSON does not parse: "+e.message}]}
+ try{tgt=flatten(JSON.parse(tgtText))}catch(e){return [{sev:"high",msg:"Translation JSON does not parse: "+e.message}]}
+ let issues=[];
+ const srcKeys=Object.keys(src),tgtKeys=Object.keys(tgt);
+ let translated=0;
+ for(const k of srcKeys){
+  if(!(k in tgt)){issues.push({sev:"high",msg:`Key "${k}": missing in translation (missing key).`});continue}
+  if(tgt[k].trim())translated++;
+  checkPair(src[k],tgt[k],`Key "${k}"`,issues,allow);
+ }
+ for(const k of tgtKeys)if(!(k in src))issues.push({sev:"warning",msg:`Key "${k}": present in translation but not in source (extra/orphan key).`});
+ const seen={};
+ for(const k of srcKeys){const s=src[k].trim(),t=(tgt[k]||"").trim();if(s&&t){if(seen[s]&&seen[s]!==t)issues.push({sev:"medium",msg:`Inconsistent translation for "${s}": "${seen[s]}" vs "${t}".`});else if(!seen[s])seen[s]=t}}
+ issues.coverage=srcKeys.length?Math.round(translated/srcKeys.length*100):100;
+ issues.totalKeys=srcKeys.length;issues.translatedKeys=translated;
+ return issues;
+}
+module.exports={check,checkJson,placeholders,flatten};

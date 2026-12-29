@@ -1,13 +1,22 @@
 # zh-hans-check
 
-Catch Simplified Chinese localisation bugs before your users do — placeholder
-mismatches that break formatting at runtime, Traditional characters mixed into
-Simplified text, half-width punctuation, leftover English, missing and
-inconsistent translations.
+A Simplified Chinese (zh-Hans) localisation linter for i18n locale files.
+Catch Chinese translation bugs before your users do — missing keys,
+placeholder mismatches that break formatting at runtime, Traditional
+characters mixed into Simplified text, half-width punctuation, leftover
+English, untranslated strings, HTML tag drift, and inconsistent translations.
 
-Zero dependencies. One string per line, compared in order.
+Works with JSON locale files (i18next, vue-i18n, react-intl / FormatJS,
+next-intl — nested or flat) and plain text, one string per line.
+Zero dependencies, runs offline, CI-friendly exit codes.
 
 ## Quick start
+
+```bash
+npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json
+```
+
+Plain text also works, one string per line:
 
 ```bash
 npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
@@ -37,7 +46,10 @@ $ zh-hans-check examples/source.txt examples/zh-hans.txt
 ```
 
 Exit code is `1` when any high/medium issue is found, so it drops straight
-into CI. Add `--json` for machine-readable output.
+into CI. Add `--json` for a machine-readable report, `--format markdown`
+for a PR-comment-ready report, and `--allow=BrandName,ProductName` to
+allowlist English brand names so they are not flagged as leftover English.
+JSON mode also prints key coverage (translated / total).
 
 ## GitHub Actions
 
@@ -51,14 +63,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
+      - run: npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json
+```
+
+Plain text also works, one string per line:
+
+```bash
+npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
 ```
 
 ## What it checks
 
-- **Placeholder mismatch** (high) — `{name}`, `{{name}}`, `${name}`, `%d`,
-  `%1$s`, `:name` must survive translation unchanged.
-- **Missing translation** (high) — source line with an empty translation.
+- **Missing / extra keys** (high / warning, JSON) — keys absent from the
+  zh-Hans file, and orphan keys that no longer exist in the source.
+- **Placeholder mismatch** (high) — `{name}`, `{{name}}`, `${name}`,
+  `%{name}`, `%(name)s`, `$name`, `%d`, `%1$s`, `:name` must survive
+  translation unchanged.
+- **Missing translation** (high) — source string with an empty translation.
+- **Untranslated** (medium) — translation identical to the English source.
+- **HTML tag drift** (medium) — `<a>…</a>` and other markup lost or added.
+- **Line-break / whitespace drift** (medium / low) — `\n` count and
+  leading/trailing spaces differ from the source.
 - **Traditional characters** (medium) — 903 common Traditional-only characters
   flagged inside Simplified text （設置 → 设置）.
 - **English residue** (medium) — untranslated words left in the string.
@@ -80,8 +105,15 @@ speaker spot-reviewing the flagged lines, back within 2 business days.
 
 ```bash
 npm test
+node bin/zh-hans-check.js examples/en.json examples/zh-Hans.json
 node bin/zh-hans-check.js examples/source.txt examples/zh-hans.txt
 ```
+
+## Keywords
+
+Simplified Chinese localisation / localization linter, zh-Hans, Chinese
+translation checker, i18n QA, i18next, vue-i18n, react-intl, missing keys,
+placeholder mismatch, Traditional vs Simplified Chinese, 中文简体检查.
 
 ## License
 
