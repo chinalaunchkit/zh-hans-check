@@ -9,13 +9,21 @@ characters mixed into Simplified text, half-width punctuation, leftover
 English, untranslated strings, HTML tag drift, and inconsistent translations.
 
 Works with JSON locale files (i18next, vue-i18n, react-intl / FormatJS,
-next-intl — nested or flat) and plain text, one string per line.
+next-intl — nested or flat), YAML locale files (Rails / vue-i18n — nested,
+with the locale root key stripped automatically), and plain text, one
+string per line.
 Zero dependencies, runs offline, CI-friendly exit codes.
 
 ## Quick start
 
 ```bash
 npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json
+```
+
+YAML works the same way:
+
+```bash
+npx --yes github:chinalaunchkit/zh-hans-check config/locales/en.yml config/locales/zh-CN.yml
 ```
 
 Plain text also works, one string per line:
@@ -76,7 +84,7 @@ npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
 
 ## What it checks
 
-- **Missing / extra keys** (high / warning, JSON) — keys absent from the
+- **Missing / extra keys** (high / warning, JSON and YAML) — keys absent from the
   zh-Hans file, and orphan keys that no longer exist in the source.
 - **Placeholder mismatch** (high) — `{name}`, `{{name}}`, `${name}`,
   `%{name}`, `%(name)s`, `$name`, `%d`, `%1$s`, `:name` must survive
@@ -86,8 +94,10 @@ npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
 - **HTML tag drift** (medium) — `<a>…</a>` and other markup lost or added.
 - **Line-break / whitespace drift** (medium / low) — `\n` count and
   leading/trailing spaces differ from the source.
-- **Traditional characters** (medium) — 903 common Traditional-only characters
-  flagged inside Simplified text （設置 → 设置）.
+- **Traditional characters** (medium) — 2,842 Traditional-only characters
+  flagged inside Simplified text （設置 → 设置）, derived from ICU/Unicode
+  transliteration data (see `THIRD_PARTY_NOTICES.md`), minus characters that
+  are also valid Simplified in some words （乾隆， 著名， 瞭望， 慰藉， 哪吒）.
 - **English residue** (medium) — untranslated words left in the string.
 - **Inconsistent translation** (medium) — same source, different translations.
 - **Half-width punctuation** (low) — `,` `.` after Chinese text instead of
@@ -108,13 +118,14 @@ speaker spot-reviewing the flagged lines, back within 2 business days.
 ```bash
 npm test
 node bin/zh-hans-check.js examples/en.json examples/zh-Hans.json
+node bin/zh-hans-check.js examples/en.yml examples/zh-CN.yml
 node bin/zh-hans-check.js examples/source.txt examples/zh-hans.txt
 ```
 
 ## Keywords
 
 Simplified Chinese localisation / localization linter, zh-Hans, Chinese
-translation checker, i18n QA, i18next, vue-i18n, react-intl, missing keys,
+translation checker, i18n QA, i18next, vue-i18n, react-intl, YAML, Rails i18n, missing keys,
 placeholder mismatch, Traditional vs Simplified Chinese, 中文简体检查.
 
 ## License
