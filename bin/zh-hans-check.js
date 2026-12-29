@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 const fs=require('fs');
-const {check,checkJson}=require('../lib.js');
+const {check,checkJson,checkYaml}=require('../lib.js');
 const args=process.argv.slice(2);
 function usage(){console.log(`zh-hans-check — Simplified Chinese (zh-Hans) localisation linter
 
 Usage:
   zh-hans-check <en.json> <zh-Hans.json>     JSON locale files (i18next / vue-i18n / react-intl), nested or flat
+  zh-hans-check <en.yml> <zh-CN.yml>         YAML locale files (Rails / vue-i18n), nested
   zh-hans-check <source.txt> <zh-Hans.txt>   plain text, one string per line
   zh-hans-check <zh-Hans.txt>                scan translation only
   zh-hans-check --json <source> <zh-Hans>    JSON report
@@ -33,8 +34,9 @@ try{
   if(files.length>=2){src=fs.readFileSync(files[0],'utf8');tgt=fs.readFileSync(files[1],'utf8')}
   else tgt=fs.readFileSync(files[0],'utf8');
 }catch(e){console.error('Error: '+e.message);process.exit(2)}
-const isJson=files.length>=2&&(/\.json$/i.test(files[0])||/\.json$/i.test(files[1])||(/^\s*\{/.test(src)&&/^\s*\{/.test(tgt)));
-const issues=isJson?checkJson(src,tgt,{allow}):check(src,tgt,{allow});
+const isYaml=files.length>=2&&(/\.ya?ml$/i.test(files[0])||/\.ya?ml$/i.test(files[1]));
+const isJson=!isYaml&&files.length>=2&&(/\.json$/i.test(files[0])||/\.json$/i.test(files[1])||(/^\s*\{/.test(src)&&/^\s*\{/.test(tgt)));
+const issues=isYaml?checkYaml(src,tgt,{allow}):isJson?checkJson(src,tgt,{allow}):check(src,tgt,{allow});
 const c=s=>issues.filter(i=>i.sev===s).length;
 if(format==='json'){
   const out={issues:[...issues],summary:{high:c('high'),medium:c('medium'),low:c('low')}};
