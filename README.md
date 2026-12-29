@@ -1,5 +1,7 @@
 # zh-hans-check
 
+Actively maintained — last updated December 2026.
+
 A Simplified Chinese (zh-Hans) localisation linter for i18n locale files.
 Catch Chinese translation bugs before your users do — missing keys,
 placeholder mismatches that break formatting at runtime, Traditional
