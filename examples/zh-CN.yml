@@ -1,0 +1,7 @@
+zh-CN:
+  app:
+    title: "欢迎，{user}"
+    settings: 設置
+  greeting: |
+    你好
+    欢迎回来

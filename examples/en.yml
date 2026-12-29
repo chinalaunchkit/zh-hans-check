@@ -1,0 +1,8 @@
+en:
+  app:
+    title: "Welcome, {name}"
+    settings: Settings
+    delete: Delete account
+  greeting: |
+    Hello there
+    Welcome back
