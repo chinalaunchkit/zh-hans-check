@@ -1,0 +1,17 @@
+const assert=require('assert');
+const {check}=require('../lib.js');
+let r=check('Hi {name}','你好 {name}。');
+assert.strictEqual(r.length,0,'clean pair');
+r=check('Hi {name} %d','你好 {user}');
+assert.ok(r.some(i=>i.sev==='high'),'placeholder mismatch high');
+r=check('Settings','設置');
+assert.ok(r.some(i=>i.msg.includes('Traditional')),'traditional flagged');
+r=check('Shipped.','已发货, 请查收.');
+assert.ok(r.some(i=>i.sev==='low'),'half-width low');
+r=check('Save changes','Save 更改');
+assert.ok(r.some(i=>i.msg.includes('English residue')),'english residue');
+r=check('Settings\nSettings','设置\n设定');
+assert.ok(r.some(i=>i.msg.includes('Inconsistent')),'inconsistent');
+r=check('Settings\nDelete','设置');
+assert.ok(r.some(i=>i.msg.includes('missing')),'missing translation');
+console.log('All tests passed.');
