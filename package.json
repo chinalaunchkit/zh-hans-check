@@ -1,0 +1,12 @@
+{
+  "name": "zh-hans-check",
+  "version": "0.1.0",
+  "description": "Catch Simplified Chinese localisation bugs: placeholder mismatches, Traditional characters, half-width punctuation, leftover English.",
+  "bin": { "zh-hans-check": "bin/zh-hans-check.js" },
+  "main": "lib.js",
+  "scripts": { "test": "node test/test.js" },
+  "keywords": ["i18n","localisation","chinese","zh-hans","linter","translation"],
+  "license": "MIT",
+  "homepage": "https://chinalaunchkit.com/checker.html",
+  "repository": { "type": "git", "url": "https://github.com/chinalaunchkit/zh-hans-check" }
+}
