@@ -101,6 +101,9 @@ every outcome is verifiable in the linked thread:
 - **[Passenger](https://github.com/Zaneris/passenger/pull/3864)** —
   review submitted: 53 strings reviewed, 42 kept as-is, 11 changed;
   awaiting the maintainer.
+- **[arrakis-colonies](https://github.com/benjibossk/arrakis-colonies/pull/432)** —
+  Dune-themed Minecraft modpack; first ~100 strings reviewed, 30 replacements
+  merged into `main`, e.g. 赢得弗雷曼人的支持， `%s份香料`.
 
 Full write-ups: [real review cases](https://chinalaunchkit.com/cases.html).
 
