@@ -84,6 +84,10 @@ for a PR-comment-ready report, and `--allow=BrandName,ProductName` to
 allowlist English brand names so they are not flagged as leftover English.
 JSON mode also prints key coverage (translated / total).
 
+## Privacy
+
+Runs locally; no user data is collected or stored. The cases below are only public review projects; tool users will not be made public.
+
 ## Real review cases
 
 The same review approach behind this checker, applied to real projects —
@@ -106,6 +110,8 @@ every outcome is verifiable in the linked thread:
   merged into `main`, e.g. 赢得弗雷曼人的支持， `%s份香料`.
 
 Full write-ups: [real review cases](https://chinalaunchkit.com/cases.html).
+
+See all public cases → https://chinalaunchkit.com/cases.html
 
 ## GitHub Actions
 
