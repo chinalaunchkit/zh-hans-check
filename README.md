@@ -84,13 +84,9 @@ for a PR-comment-ready report, and `--allow=BrandName,ProductName` to
 allowlist English brand names so they are not flagged as leftover English.
 JSON mode also prints key coverage (translated / total).
 
-## Privacy
-
-Runs locally; no user data is collected or stored. The cases below are only public review projects; tool users will not be made public.
-
 ## Real review cases
 
-The same review approach behind this checker, applied to real projects —
+Runs locally on your machine. The same review approach behind this checker, applied to real projects —
 every outcome is verifiable in the linked thread:
 
 - **[speakstill](https://github.com/speakstill/speakstill/issues/2)** —
