@@ -84,28 +84,9 @@ for a PR-comment-ready report, and `--allow=BrandName,ProductName` to
 allowlist English brand names so they are not flagged as leftover English.
 JSON mode also prints key coverage (translated / total).
 
-## Real review cases
+## Real public review cases
 
-Runs locally on your machine. The same review approach behind this checker, applied to real projects —
-every outcome is verifiable in the linked thread:
-
-- **[speakstill](https://github.com/speakstill/speakstill/issues/2)** —
-  assistive-communication app; corrections adopted by the maintainer,
-  including the final wording of the emergency phrase.
-- **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere/issues/35)** —
-  all 6 terminology fixes adopted （分离 → 断开， 证书固定 → 证书锁定）.
-- **[rattle-lab](https://github.com/csa7mdm/rattle-lab/pull/7)** —
-  Simplified Chinese summary fixes merged.
-- **[peshka-android](https://github.com/bananomonkey/peshka-android/issues/2)** —
-  review suggestions adopted and the issue closed by the maintainer.
-- **[Passenger](https://github.com/Zaneris/passenger/pull/3864)** —
-  review submitted: 53 strings reviewed, 42 kept as-is, 11 changed;
-  awaiting the maintainer.
-- **[arrakis-colonies](https://github.com/benjibossk/arrakis-colonies/pull/432)** —
-  Dune-themed Minecraft modpack; first ~100 strings reviewed, 30 replacements
-  merged into `main`, e.g. 赢得弗雷曼人的支持， `%s份香料`.
-
-Full write-ups: [real review cases](https://chinalaunchkit.com/cases.html).
+Runs locally on your machine.
 
 See all public cases → https://chinalaunchkit.com/cases.html
 
