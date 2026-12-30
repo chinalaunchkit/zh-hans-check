@@ -38,8 +38,9 @@ const isYaml=files.length>=2&&(/\.ya?ml$/i.test(files[0])||/\.ya?ml$/i.test(file
 const isJson=!isYaml&&files.length>=2&&(/\.json$/i.test(files[0])||/\.json$/i.test(files[1])||(/^\s*\{/.test(src)&&/^\s*\{/.test(tgt)));
 const issues=isYaml?checkYaml(src,tgt,{allow}):isJson?checkJson(src,tgt,{allow}):check(src,tgt,{allow});
 const c=s=>issues.filter(i=>i.sev===s).length;
+const summary=()=>`${issues.length} issue(s): ${c('high')} high · ${c('medium')} medium · ${c('low')} low`+(c('warning')?` · ${c('warning')} warning`:'')+(c('prompt')?` · ${c('prompt')} info`:'');
 if(format==='json'){
-  const out={issues:[...issues],summary:{high:c('high'),medium:c('medium'),low:c('low')}};
+  const out={issues:[...issues],summary:{high:c('high'),medium:c('medium'),low:c('low'),warning:c('warning')}};
   if(issues.coverage!==undefined)out.coverage={percent:issues.coverage,translatedKeys:issues.translatedKeys,totalKeys:issues.totalKeys};
   console.log(JSON.stringify(out,null,2));
 }else if(format==='markdown'){
@@ -49,7 +50,7 @@ if(format==='json'){
   else{
     console.log('| Severity | Issue |\n|---|---|');
     issues.forEach(i=>console.log(`| ${i.sev} | ${i.msg.replace(/\|/g,'\\|')} |`));
-    console.log(`\n${issues.length} issue(s): ${c('high')} high · ${c('medium')} medium · ${c('low')} low`);
+    console.log(`\n${summary()}`);
   }
   console.log('\nNative-speaker review of flagged lines ($29): https://chinalaunchkit.com/checker.html');
 }else if(!issues.length){
@@ -58,7 +59,7 @@ if(format==='json'){
 }else{
   const icon={high:'✖ HIGH  ',medium:'⚠ MEDIUM',low:'ℹ LOW   ',warning:'⚠ WARN  ',prompt:'ℹ INFO  '};
   issues.forEach(i=>console.log(`${icon[i.sev]||i.sev}  ${i.msg}`));
-  console.log(`\n${issues.length} issue(s): ${c('high')} high · ${c('medium')} medium · ${c('low')} low`);
+  console.log(`\n${summary()}`);
   if(issues.coverage!==undefined)console.log(`Coverage: ${issues.translatedKeys}/${issues.totalKeys} keys (${issues.coverage}%)`);
   console.log('Want a native speaker to review the flagged lines? $29 full-file report: https://chinalaunchkit.com/checker.html');
 }
