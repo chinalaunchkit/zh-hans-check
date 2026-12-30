@@ -1,5 +1,10 @@
 # zh-hans-check
 
+[![CI](https://github.com/chinalaunchkit/zh-hans-check/actions/workflows/example.yml/badge.svg)](https://github.com/chinalaunchkit/zh-hans-check/actions/workflows/example.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js 20](https://img.shields.io/badge/node-20%20(CI)-339933.svg)](https://nodejs.org/)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+
 A Simplified Chinese (zh-Hans) localisation linter for i18n locale files.
 Catch Chinese translation bugs before your users do — missing keys,
 placeholder mismatches that break formatting at runtime, Traditional
@@ -79,6 +84,26 @@ for a PR-comment-ready report, and `--allow=BrandName,ProductName` to
 allowlist English brand names so they are not flagged as leftover English.
 JSON mode also prints key coverage (translated / total).
 
+## Real review cases
+
+The same review approach behind this checker, applied to real projects —
+every outcome is verifiable in the linked thread:
+
+- **[speakstill](https://github.com/speakstill/speakstill/issues/2)** —
+  assistive-communication app; corrections adopted by the maintainer,
+  including the final wording of the emergency phrase.
+- **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere/issues/35)** —
+  all 6 terminology fixes adopted （分离 → 断开， 证书固定 → 证书锁定）.
+- **[rattle-lab](https://github.com/csa7mdm/rattle-lab/pull/7)** —
+  Simplified Chinese summary fixes merged.
+- **[peshka-android](https://github.com/bananomonkey/peshka-android/issues/2)** —
+  review suggestions adopted and the issue closed by the maintainer.
+- **[Passenger](https://github.com/Zaneris/passenger/pull/3864)** —
+  review submitted: 53 strings reviewed, 42 kept as-is, 11 changed;
+  awaiting the maintainer.
+
+Full write-ups: [real review cases](https://chinalaunchkit.com/cases.html).
+
 ## GitHub Actions
 
 ```yaml
@@ -108,7 +133,8 @@ jobs:
   leading/trailing spaces differ from the source.
 - **Traditional characters** (medium) — 2,842 Traditional-only characters
   flagged inside Simplified text （設置 → 设置）, derived from ICU/Unicode
-  transliteration data (see `THIRD_PARTY_NOTICES.md`), minus characters that
+  transliteration data (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)),
+  minus characters that
   are also valid Simplified in some words （乾隆， 著名， 瞭望， 慰藉， 哪吒）.
 - **English residue** (medium) — untranslated words left in the string.
 - **Inconsistent translation** (medium) — same source, different translations.
@@ -161,7 +187,7 @@ node bin/zh-hans-check.js examples/en.yml examples/zh-CN.yml
 node bin/zh-hans-check.js examples/source.txt examples/zh-hans.txt
 ```
 
-
 ## License
 
-MIT
+[MIT](LICENSE). Bundled character data: see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
