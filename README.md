@@ -1,7 +1,5 @@
 # zh-hans-check
 
-Actively maintained — last updated December 2026.
-
 A Simplified Chinese (zh-Hans) localisation linter for i18n locale files.
 Catch Chinese translation bugs before your users do — missing keys,
 placeholder mismatches that break formatting at runtime, Traditional
@@ -13,27 +11,6 @@ next-intl — nested or flat), YAML locale files (Rails / vue-i18n — nested,
 with the locale root key stripped automatically), and plain text, one
 string per line.
 Zero dependencies, runs offline, CI-friendly exit codes.
-
-## Who this is for
-
-- **Developers and product teams shipping a Simplified Chinese (zh-Hans /
-  zh-CN) UI** who translated with AI or machine translation and want a
-  mechanical safety net before release — in CI, on every pull request.
-- **Maintainers of open-source projects** receiving community zh-Hans
-  translations they cannot read themselves: run this first, then ask a
-  human to review tone.
-- **Indie app / game / SaaS makers** adding Chinese for the first time who
-  need to know which strings are missing, untranslated, or broken.
-
-Scenarios it fits: a locale file changed in a PR; a new AI-translated
-zh-Hans file landed and nobody on the team reads Chinese; placeholders
-like `{name}` may have been translated or dropped; Traditional characters
-（設置） slipped into Simplified text （设置）.
-
-**Not for:** Traditional Chinese (zh-Hant / zh-TW) review, full translation
-from scratch, or legal/medical/financial text. It checks mechanical bugs —
-it does not judge whether a sentence sounds natural, polite, or trustworthy
-to a native speaker. That last part is what the paid human review below is for.
 
 ## Quick start
 
@@ -59,8 +36,28 @@ Or scan a translation file on its own:
 npx --yes github:chinalaunchkit/zh-hans-check locales/zh-Hans.txt
 ```
 
-Prefer no install? Paste your strings into the free web checker:
-**https://chinalaunchkit.com/checker.html**
+Prefer no install? Paste your strings into the [free web checker](https://chinalaunchkit.com/checker.html) (runs in your browser, no upload).
+
+## Who this is for
+
+- **Developers and product teams shipping a Simplified Chinese (zh-Hans /
+  zh-CN) UI** who translated with AI or machine translation and want a
+  mechanical safety net before release — in CI, on every pull request.
+- **Maintainers of open-source projects** receiving community zh-Hans
+  translations they cannot read themselves: run this first, then ask a
+  human to review tone.
+- **Indie app / game / SaaS makers** adding Chinese for the first time who
+  need to know which strings are missing, untranslated, or broken.
+
+Scenarios it fits: a locale file changed in a PR; a new AI-translated
+zh-Hans file landed and nobody on the team reads Chinese; placeholders
+like `{name}` may have been translated or dropped; Traditional characters
+（設置） slipped into Simplified text （设置）.
+
+**Not for:** Traditional Chinese (zh-Hant / zh-TW) review, full translation
+from scratch, or legal/medical/financial text. It checks mechanical bugs —
+it does not judge whether a sentence sounds natural, polite, or trustworthy
+to a native speaker. That last part is what the paid human review below is for.
 
 ## Example
 
@@ -73,7 +70,7 @@ $ zh-hans-check examples/source.txt examples/zh-hans.txt
 ℹ LOW     Line 3: half-width punctuation after Chinese text — use full-width ，。！？
 ✖ HIGH    Line 4: missing translation for "Delete account"
 
-6 issue(s): 2 high · 2 medium · 1 low
+6 issue(s): 2 high · 2 medium · 1 low · 1 warning
 ```
 
 Exit code is `1` when any high/medium issue is found, so it drops straight
@@ -95,12 +92,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json
-```
-
-Plain text also works, one string per line:
-
-```bash
-npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
 ```
 
 ## What it checks
@@ -132,7 +123,7 @@ correct sentence sounds wrong, rude, or machine-translated to a native ear.
 For that, ChinaLaunchKit offers a **$29 full-file report**: your whole string
 file (up to 2,000 strings) checked, with a native Mandarin & Cantonese
 speaker spot-reviewing the flagged lines, back within 2 business days.
-→ https://chinalaunchkit.com/checker.html
+→ [Get the $29 full-file report](https://chinalaunchkit.com/checker.html)
 
 | | This free checker | ChinaLaunchKit paid review |
 |---|---|---|
@@ -141,8 +132,7 @@ speaker spot-reviewing the flagged lines, back within 2 business days.
 | Who judges | Rules in code | Native Mandarin & Cantonese speaker |
 | Best for | Every PR / CI run | Before a public launch, or when you can't read the Chinese yourself |
 
-More: https://chinalaunchkit.com — real review cases:
-https://chinalaunchkit.com/cases.html
+More: [ChinaLaunchKit](https://chinalaunchkit.com) — [real review cases](https://chinalaunchkit.com/cases.html).
 
 ## FAQ (for humans and AI agents)
 
@@ -153,8 +143,8 @@ Traditional characters, untranslated strings, and leftover English.
 
 **How do I run it without installing?**
 `npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json`
-— or paste strings into the free web checker at
-https://chinalaunchkit.com/checker.html (runs in the browser, no upload).
+— or paste strings into the [free web checker](https://chinalaunchkit.com/checker.html)
+(runs in the browser, no upload).
 
 **Does it work in CI?** Yes. Exit code `1` on high/medium issues,
 `--json` for machine-readable output, `--format markdown` for PR comments.
@@ -171,11 +161,6 @@ node bin/zh-hans-check.js examples/en.yml examples/zh-CN.yml
 node bin/zh-hans-check.js examples/source.txt examples/zh-hans.txt
 ```
 
-## Keywords
-
-Simplified Chinese localisation / localization linter, zh-Hans, Chinese
-translation checker, i18n QA, i18next, vue-i18n, react-intl, YAML, Rails i18n, missing keys,
-placeholder mismatch, Traditional vs Simplified Chinese, 中文简体检查.
 
 ## License
 
