@@ -148,7 +148,7 @@ correct sentence sounds wrong, rude, or machine-translated to a native ear.
 
 For that, ChinaLaunchKit offers a **$29 full-file report**: your whole string
 file (up to 2,000 strings) checked, with a native Mandarin & Cantonese
-speaker spot-reviewing the flagged lines, back within 2 business days.
+speaker reviewing every flagged line, back within 2 business days.
 → [Get the $29 full-file report](https://chinalaunchkit.com/checker.html)
 
 | | This free checker | ChinaLaunchKit paid review |
