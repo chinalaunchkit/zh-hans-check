@@ -1,0 +1,4 @@
+key,source,translation
+welcome,"Welcome back, {name}","欢迎回来，{user}"
+settings,Settings,設置
+save,Save changes,保存更改
