@@ -84,7 +84,7 @@ r=checkSingle('{"settings":"設置"}','json');
 assert.ok(r.some(i=>i.msg.includes('Traditional')),'single json traditional');
 console.log('v0.4 tests passed.');
 
-// --- v0.4.1 bug-fix tests ---
+// --- v0.5 bug-fix tests (formerly labelled v0.4.1) ---
 const {parseYaml:py2}=require('../lib.js');
 assert.strictEqual(checkSingle('\uFEFF{"a":"设置"}','json').length,0,'json BOM ok');
 assert.ok(checkJson('"Hello"','"你好"').some(i=>i.msg.includes('top level')),'json string top error');
@@ -96,4 +96,4 @@ assert.deepStrictEqual(py2('en:\n  items:\n    - name: Hello\n      desc: World\
 assert.ok(checkYaml('en:\n\ta: Hi','zh:\n\ta: 你好').some(i=>i.msg.includes('tab indentation')),'yaml tab error');
 assert.strictEqual(check('Open SettingsPage','打开页面',{glossary:{Settings:'设置'}}).length,0,'glossary word boundary');
 assert.strictEqual(check('At 12:30 meet :name','12:30 见 :name').length,0,'colon placeholder not residue');
-console.log('v0.4.1 tests passed.');
+console.log('v0.5 tests passed.');
