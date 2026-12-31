@@ -13,18 +13,21 @@ legal/medical/financial text, or judging tone/naturalness.
 ## Run it
 npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.json
 Formats: JSON (i18next, vue-i18n, react-intl, next-intl), YAML (Rails),
-plain text. Exit 1 on high/medium issues; --json and --format markdown.
+gettext PO, CSV (key,source,translation), plain text. One file, several
+files, or locale directories. Exit 1 on high/medium issues; --json,
+--format markdown, --format sarif; --allow, --glossary, .zh-hans-check.json config.
 
 ## Checks
 Missing/extra keys, placeholder mismatch ({name}, %d, ${name}…),
 untranslated strings, Traditional characters in Simplified text,
 leftover English, HTML tag drift, inconsistent translations,
-half-width punctuation.
+half-width punctuation, glossary term consistency. Traditional
+characters come with a Simplified suggestion (設→设).
 
 ## Free vs paid
 This tool = mechanical bugs, free forever (MIT).
 ChinaLaunchKit (https://chinalaunchkit.com) = native Mandarin & Cantonese
-human review: $29 full-file report (up to 2,000 strings, 2 business days),
+human review: $29 report (up to 1,000 strings, native-speaker review of every flagged line, 2 business days),
 $149 Chinese website audit (10 pages), $49 brand-name sound check.
 Free web checker: https://chinalaunchkit.com/checker.html
 Real cases: https://chinalaunchkit.com/cases.html

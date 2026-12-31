@@ -13,9 +13,12 @@ English, untranslated strings, HTML tag drift, and inconsistent translations.
 
 Works with JSON locale files (i18next, vue-i18n, react-intl / FormatJS,
 next-intl — nested or flat), YAML locale files (Rails / vue-i18n — nested,
-with the locale root key stripped automatically), and plain text, one
-string per line.
+with the locale root key stripped automatically), gettext PO files,
+CSV (`key,source,translation`), and plain text, one string per line.
+Scan one file, several files, or whole locale directories.
 Zero dependencies, runs offline, CI-friendly exit codes.
+
+![zh-hans-check demo](assets/demo.png)
 
 ## Quick start
 
@@ -35,10 +38,21 @@ Plain text also works, one string per line:
 npx --yes github:chinalaunchkit/zh-hans-check locales/en.txt locales/zh-Hans.txt
 ```
 
-Or scan a translation file on its own:
+PO and CSV work too:
 
 ```bash
-npx --yes github:chinalaunchkit/zh-hans-check locales/zh-Hans.txt
+npx --yes github:chinalaunchkit/zh-hans-check locale/en.po locale/zh-CN.po
+npx --yes github:chinalaunchkit/zh-hans-check strings.csv
+```
+
+Or scan translation files on their own — one file (parsed by extension, so
+keys are never mistaken for untranslated English), several files, or a
+whole directory. Two directories are paired by relative path:
+
+```bash
+npx --yes github:chinalaunchkit/zh-hans-check locales/zh-Hans.json
+npx --yes github:chinalaunchkit/zh-hans-check locales/zh-Hans.json locales/zh-CN.yml
+npx --yes github:chinalaunchkit/zh-hans-check locales/en locales/zh-Hans
 ```
 
 Prefer no install? Paste your strings into the [free web checker](https://chinalaunchkit.com/checker.html) (runs in your browser, no upload).
@@ -80,8 +94,12 @@ $ zh-hans-check examples/source.txt examples/zh-hans.txt
 
 Exit code is `1` when any high/medium issue is found, so it drops straight
 into CI. Add `--json` for a machine-readable report, `--format markdown`
-for a PR-comment-ready report, and `--allow=BrandName,ProductName` to
-allowlist English brand names so they are not flagged as leftover English.
+for a PR-comment-ready report, `--format sarif` for GitHub Code Scanning,
+and `--allow=BrandName,ProductName` to allowlist English brand names so
+they are not flagged as leftover English. A `.zh-hans-check.json` config
+file in the current directory is auto-loaded
+(`{"allow":["BrandName"],"glossary":{"Settings":"设置"}}`), and
+`--glossary=glossary.json` checks that agreed terms are used consistently.
 JSON mode also prints key coverage (translated / total).
 
 ## Real public review cases
@@ -118,7 +136,8 @@ jobs:
 - **Line-break / whitespace drift** (medium / low) — `\n` count and
   leading/trailing spaces differ from the source.
 - **Traditional characters** (medium) — 2,842 Traditional-only characters
-  flagged inside Simplified text （設置 → 设置）, derived from ICU/Unicode
+  flagged inside Simplified text, with a Simplified suggestion where one is
+  unambiguous （設→设）, derived from ICU/Unicode
   transliteration data (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)),
   minus characters that
   are also valid Simplified in some words （乾隆， 著名， 瞭望， 慰藉， 哪吒）.
@@ -126,6 +145,8 @@ jobs:
 - **Inconsistent translation** (medium) — same source, different translations.
 - **Half-width punctuation** (low) — `,` `.` after Chinese text instead of
   `，。`.
+- **Glossary terms** (medium, `--glossary`) — agreed translations
+  (Settings → 设置） actually used wherever the source term appears.
 
 ## A tool can't hear how you sound
 
@@ -133,7 +154,7 @@ This checker catches mechanical bugs. It can't tell you that a grammatically
 correct sentence sounds wrong, rude, or machine-translated to a native ear.
 
 For that, ChinaLaunchKit offers a **$29 full-file report**: your whole string
-file (up to 2,000 strings) checked, with a native Mandarin & Cantonese
+file (up to 1,000 strings) checked, with a native Mandarin & Cantonese
 speaker reviewing every flagged line, back within 2 business days.
 → [Get the $29 full-file report](https://chinalaunchkit.com/checker.html)
 
@@ -149,7 +170,7 @@ More: [ChinaLaunchKit](https://chinalaunchkit.com) — [real review cases](https
 ## FAQ (for humans and AI agents)
 
 **What is zh-hans-check?** A free, zero-dependency linter that checks
-Simplified Chinese (zh-Hans) i18n locale files (JSON, YAML, plain text)
+Simplified Chinese (zh-Hans) i18n locale files (JSON, YAML, PO, CSV, plain text)
 against their source file for missing keys, placeholder mismatches,
 Traditional characters, untranslated strings, and leftover English.
 
@@ -159,7 +180,8 @@ Traditional characters, untranslated strings, and leftover English.
 (runs in the browser, no upload).
 
 **Does it work in CI?** Yes. Exit code `1` on high/medium issues,
-`--json` for machine-readable output, `--format markdown` for PR comments.
+`--json` for machine-readable output, `--format markdown` for PR comments,
+`--format sarif` for GitHub Code Scanning.
 
 **Does it replace a native-speaker review?** No. It catches mechanical
 bugs; it cannot hear tone. For human review see ChinaLaunchKit above.
@@ -171,7 +193,10 @@ npm test
 node bin/zh-hans-check.js examples/en.json examples/zh-Hans.json
 node bin/zh-hans-check.js examples/en.yml examples/zh-CN.yml
 node bin/zh-hans-check.js examples/source.txt examples/zh-hans.txt
+node bin/zh-hans-check.js examples/en.po examples/zh-CN.po
+node bin/zh-hans-check.js examples/strings.csv
 ```
+
 
 ## License
 

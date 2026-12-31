@@ -1,7 +1,7 @@
 {
   "name": "zh-hans-check",
-  "version": "0.3.0",
-  "description": "Simplified Chinese (zh-Hans) localisation linter for i18n JSON and YAML locale files: missing keys, placeholder mismatches, Traditional characters, leftover English.",
+  "version": "0.4.0",
+  "description": "Simplified Chinese (zh-Hans) localisation linter for i18n JSON, YAML, PO and CSV locale files: missing keys, placeholder mismatches, Traditional characters, leftover English.",
   "bin": {
     "zh-hans-check": "bin/zh-hans-check.js"
   },
@@ -25,7 +25,12 @@
     "placeholder",
     "yaml",
     "yml",
-    "rails-i18n"
+    "rails-i18n",
+    "gettext",
+    "po",
+    "csv",
+    "sarif",
+    "glossary"
   ],
   "license": "MIT",
   "homepage": "https://chinalaunchkit.com/checker.html",
