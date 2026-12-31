@@ -28,7 +28,8 @@ function checkPair(s,t,label,issues,allow,opts={}){
   if(!t.trim())return;
   if(s.trim()&&placeholders(s)!==placeholders(t))issues.push({sev:"high",msg:`${label}: placeholder mismatch — source [${placeholders(s)||"none"}], translation [${placeholders(t)||"none"}]. This can break formatting at runtime.`});
   if(s.trim()&&htmlTags(s)!==htmlTags(t))issues.push({sev:"medium",msg:`${label}: HTML tag mismatch — source [${htmlTags(s)||"none"}], translation [${htmlTags(t)||"none"}].`});
-  if(s.trim()&&s.trim()===t.trim()&&/[A-Za-z]{3,}/.test(s)&&/\s/.test(s.trim()))issues.push({sev:"medium",msg:`${label}: translation is identical to source — possibly untranslated: "${s.trim()}"`});
+  const identical=!!(s.trim()&&s.trim()===t.trim()&&/[A-Za-z]{3,}/.test(s)&&/\s/.test(s.trim()));
+  if(identical)issues.push({sev:"medium",msg:`${label}: translation is identical to source — possibly untranslated: "${s.trim()}"`});
   const nl=x=>(x.match(/\\n|\n/g)||[]).length;
   if(s&&nl(s)!==nl(t))issues.push({sev:"medium",msg:`${label}: line-break count differs — source ${nl(s)}, translation ${nl(t)}.`});
   if(s&&((/^\s/.test(s)!==/^\s/.test(t))||(/\s$/.test(s)!==/\s$/.test(t))))issues.push({sev:"low",msg:`${label}: leading/trailing whitespace differs from source.`});
@@ -42,7 +43,7 @@ function checkPair(s,t,label,issues,allow,opts={}){
   let stripped=t; for(const p of OKPHRASES)stripped=stripped.split(p).join(" ");
   stripped=stripped.replace(/https?:\/\/\S+/g,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\$\{[^}]*\}/g,"").replace(/\{\{[^}]*\}\}/g,"").replace(/%\{[^}]*\}/g,"").replace(/%\([^)]*\)[sdif]/g,"").replace(/\{[^}]*\}/g,"").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,"").replace(/<[^>]+>/g,"").replace(/\$[A-Za-z_][A-Za-z0-9_]*/g,"").replace(/(^|[^A-Za-z0-9_]):[A-Za-z_][A-Za-z0-9_]*/g,"$1").replace(/\b[\w-]+\.(?:com|net|org|io|cn|co|dev|app)(?:\/\S*)?/gi,"");
   const eng=(stripped.match(/[A-Za-z][A-Za-z-]{1,}/g)||[]).filter(w=>!OKWORDS.has(w.toLowerCase())&&!allow.has(w.toLowerCase()));
-  if(eng.length)issues.push({sev:"medium",msg:`${label}: possible untranslated English residue: ${[...new Set(eng)].join(", ")}`});
+  if(eng.length&&!identical)issues.push({sev:"medium",msg:`${label}: possible untranslated English residue: ${[...new Set(eng)].join(", ")}`});
 }
 function check(srcText,tgtText,opts={}){srcText=stripBom(srcText);tgtText=stripBom(tgtText);
  const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
