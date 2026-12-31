@@ -83,3 +83,17 @@ assert.ok(!r.some(i=>i.msg.includes('English residue')),'single json keys not re
 r=checkSingle('{"settings":"設置"}','json');
 assert.ok(r.some(i=>i.msg.includes('Traditional')),'single json traditional');
 console.log('v0.4 tests passed.');
+
+// --- v0.4.1 bug-fix tests ---
+const {parseYaml:py2}=require('../lib.js');
+assert.strictEqual(checkSingle('\uFEFF{"a":"设置"}','json').length,0,'json BOM ok');
+assert.ok(checkJson('"Hello"','"你好"').some(i=>i.msg.includes('top level')),'json string top error');
+assert.strictEqual(checkJson('{"a":123,"b":true}','{"a":123,"b":true}').length,0,'non-string values skipped');
+assert.ok(checkPo('msgid "%d item"\nmsgid_plural "%d items"\nmsgstr[0] ""\nmsgstr[1] ""','msgid "%d item"\nmsgid_plural "%d items"\nmsgstr[0] "%d 个"\nmsgstr[1] "个"').some(i=>i.msg.includes('plural form')),'po plural form checked');
+assert.ok(checkPo('msgid "A"\nmsgstr ""','#, fuzzy\nmsgid "A"\nmsgstr "甲"').some(i=>i.msg.includes('fuzzy')),'po fuzzy warned');
+assert.ok(checkCsv('key,source,translation\na,Hello,你好\na,Bye,再见').some(i=>i.msg.includes('duplicate CSV')),'csv duplicate warned');
+assert.deepStrictEqual(py2('en:\n  items:\n    - name: Hello\n      desc: World\n'),{en:{items:[{name:'Hello',desc:'World'}]}},'yaml list of maps');
+assert.ok(checkYaml('en:\n\ta: Hi','zh:\n\ta: 你好').some(i=>i.msg.includes('tab indentation')),'yaml tab error');
+assert.strictEqual(check('Open SettingsPage','打开页面',{glossary:{Settings:'设置'}}).length,0,'glossary word boundary');
+assert.strictEqual(check('At 12:30 meet :name','12:30 见 :name').length,0,'colon placeholder not residue');
+console.log('v0.4.1 tests passed.');
