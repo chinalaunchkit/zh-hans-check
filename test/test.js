@@ -97,3 +97,16 @@ assert.ok(checkYaml('en:\n\ta: Hi','zh:\n\ta: 你好').some(i=>i.msg.includes('t
 assert.strictEqual(check('Open SettingsPage','打开页面',{glossary:{Settings:'设置'}}).length,0,'glossary word boundary');
 assert.strictEqual(check('At 12:30 meet :name','12:30 见 :name').length,0,'colon placeholder not residue');
 console.log('v0.5 tests passed.');
+
+// user-run fixes: identical-to-source reported once, not also as English residue
+r=check('Delete account','Delete account');
+assert.strictEqual(r.length,1,'identical reported once');
+assert.ok(r[0].msg.includes('identical to source'),'identical msg');
+// CLI: two translation files in different formats are scanned, not paired
+const {execFileSync}=require('child_process');const fs2=require('fs');const os=require('os');const path2=require('path');
+const td=fs2.mkdtempSync(path2.join(os.tmpdir(),'zhc-'));
+fs2.writeFileSync(path2.join(td,'zh.json'),'{"settings":"设置"}');
+fs2.writeFileSync(path2.join(td,'zh.yml'),'zh-CN:\n  settings: "设置"\n');
+const out=execFileSync(process.execPath,[path2.join(__dirname,'..','bin','zh-hans-check.js'),path2.join(td,'zh.json'),path2.join(td,'zh.yml')],{encoding:'utf8'});
+assert.ok(out.includes('No issues'),'two-format scan clean: '+out);
+console.log('user-run tests passed.');
