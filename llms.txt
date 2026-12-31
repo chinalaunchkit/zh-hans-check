@@ -15,7 +15,7 @@ npx --yes github:chinalaunchkit/zh-hans-check locales/en.json locales/zh-Hans.js
 Formats: JSON (i18next, vue-i18n, react-intl, next-intl), YAML (Rails),
 gettext PO, CSV (key,source,translation), plain text. One file, several
 files, or locale directories. Exit 1 on high/medium issues; --json,
---format markdown, --format sarif; --allow, --glossary, .zh-hans-check.json config.
+--format markdown, --format sarif; --strict; --allow, --glossary, .zh-hans-check.json config.
 
 ## Checks
 Missing/extra keys, placeholder mismatch ({name}, %d, ${name}…),

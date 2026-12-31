@@ -84,12 +84,13 @@ to a native speaker. That last part is what the paid human review below is for.
 $ zh-hans-check examples/source.txt examples/zh-hans.txt
 ⚠ WARN    Line counts differ — 4 source vs 3 translation. Lines are compared in order.
 ✖ HIGH    Line 1: placeholder mismatch — source [%d {name}], translation [{user}]. This can break formatting at runtime.
-⚠ MEDIUM  Line 1: Traditional Chinese character(s) in Simplified text: 歡
-⚠ MEDIUM  Line 2: Traditional Chinese character(s) in Simplified text: 設
+⚠ MEDIUM  Line 1: Traditional Chinese character(s) in Simplified text: 歡→欢
+⚠ MEDIUM  Line 2: Traditional Chinese character(s) in Simplified text: 設→设
 ℹ LOW     Line 3: half-width punctuation after Chinese text — use full-width ，。！？
 ✖ HIGH    Line 4: missing translation for "Delete account"
 
 6 issue(s): 2 high · 2 medium · 1 low · 1 warning
+Want a native speaker to review the flagged lines? $29 report (up to 1,000 strings): https://chinalaunchkit.com/checker.html
 ```
 
 Exit code is `1` when any high/medium issue is found, so it drops straight
