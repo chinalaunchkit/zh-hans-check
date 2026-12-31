@@ -20,7 +20,7 @@ Usage:
   zh-hans-check --format sarif <a> <b>       SARIF report (GitHub Code Scanning)
   zh-hans-check --allow=BrandName,Product <a> <b>   allowlist English words (brand names)
   zh-hans-check --glossary=glossary.json <a> <b>    glossary {"Settings":"设置"} term check
-  zh-hans-check --config=.zh-hans-check.json <a> <b>  config: {"allow":[...],"glossary":{...}}
+  zh-hans-check --strict <a> <b>            also fail (exit 1) on low/warning issues\n  zh-hans-check --config=.zh-hans-check.json <a> <b>  config: {"allow":[...],"glossary":{...}}
                                               (.zh-hans-check.json in the current directory is auto-loaded)
 
 Exit code 1 if any high/medium issue is found (CI-friendly).
@@ -28,26 +28,28 @@ Free web version: https://chinalaunchkit.com/checker.html`)}
 if(!args.length||args.includes('--help')||args.includes('-h')){usage();process.exit(args.length?0:2)}
 const json=args.includes('--json');
 let format=json?'json':'text';
-const allow=[];let glossary=null,configPath=null;
+const allow=[];let glossary=null,configPath=null,strict=false;
 const files=[];
 for(let i=0;i<args.length;i++){
   const a=args[i];
   if(a==='--json')continue;
-  if(a==='--format'){format=args[++i]||'text';continue}
+  if(a==='--strict'){strict=true;continue}
+  if(a==='--format'){if(!args[i+1]){console.error('Error: --format needs a value (text|json|markdown|sarif)');process.exit(2)}format=args[++i];continue}
   if(a.startsWith('--format=')){format=a.slice(9);continue}
   if(a.startsWith('--allow=')){allow.push(...a.slice(8).split(',').filter(Boolean));continue}
-  if(a==='--allow'){allow.push(...(args[++i]||'').split(',').filter(Boolean));continue}
+  if(a==='--allow'){if(!args[i+1]||args[i+1].startsWith('--')){console.error('Error: --allow needs a value');process.exit(2)}allow.push(...args[++i].split(',').filter(Boolean));continue}
   if(a.startsWith('--glossary=')){try{glossary=JSON.parse(fs.readFileSync(a.slice(11),'utf8'))}catch(e){console.error('Error reading glossary: '+e.message);process.exit(2)}continue}
-  if(a==='--glossary'){try{glossary=JSON.parse(fs.readFileSync(args[++i],'utf8'))}catch(e){console.error('Error reading glossary: '+e.message);process.exit(2)}continue}
+  if(a==='--glossary'){if(!args[i+1]){console.error('Error: --glossary needs a file');process.exit(2)}try{glossary=JSON.parse(fs.readFileSync(args[++i],'utf8'))}catch(e){console.error('Error reading glossary: '+e.message);process.exit(2)}continue}
   if(a.startsWith('--config=')){configPath=a.slice(9);continue}
-  if(a==='--config'){configPath=args[++i];continue}
+  if(a==='--config'){if(!args[i+1]){console.error('Error: --config needs a file');process.exit(2)}configPath=args[++i];continue}
   if(a.startsWith('--')){console.error('Unknown option: '+a);process.exit(2)}
   files.push(a);
 }
+if(!['text','json','markdown','sarif'].includes(format)){console.error('Error: unknown format "'+format+'" (text|json|markdown|sarif)');process.exit(2)}
 if(!configPath&&fs.existsSync('.zh-hans-check.json'))configPath='.zh-hans-check.json';
 if(configPath){
   try{const cfg=JSON.parse(fs.readFileSync(configPath,'utf8'));
-    if(Array.isArray(cfg.allow))allow.push(...cfg.allow);
+    if(Array.isArray(cfg.allow))allow.push(...cfg.allow);else if(typeof cfg.allow==='string')allow.push(...cfg.allow.split(',').filter(Boolean));
     if(Array.isArray(cfg.allowlist))allow.push(...cfg.allowlist);
     if(cfg.glossary&&!glossary)glossary=cfg.glossary;
   }catch(e){console.error('Error reading config: '+e.message);process.exit(2)}
@@ -140,4 +142,4 @@ if(format==='json'){
   if(coverage)console.log(`Coverage: ${coverage.translatedKeys}/${coverage.totalKeys} keys (${coverage.percent}%)`);
   console.log('Want a native speaker to review the flagged lines? $29 report (up to 1,000 strings): https://chinalaunchkit.com/checker.html');
 }
-process.exit(issues.some(i=>i.sev==='high'||i.sev==='medium')?1:0);
+process.exit(issues.some(i=>i.sev==='high'||i.sev==='medium'||(strict&&(i.sev==='low'||i.sev==='warning')))?1:0);
