@@ -57,3 +57,29 @@ assert.deepStrictEqual(parseYaml("a: 'it''s ok'\nb: [one, two]\nc: &x 锚点\nd:
 r=checkYaml('en:\n  a: Hello {name}\n','zh-CN:\n  a: 你好 {name}。\n');
 assert.strictEqual(r.length,0,'yaml clean pair');
 console.log('v0.3 tests passed.');
+// --- v0.4 additions ---
+const {checkPo,checkCsv,checkSingle}=require('../lib.js');
+// Traditional suggestion
+r=check('Settings','設置');
+assert.ok(r.some(i=>i.msg.includes('設→设')),'traditional suggestion');
+// technical words / phrases not residue
+r=check('Press Ctrl+S, status Not Found','按 Ctrl+S 保存，状态 Not Found');
+assert.ok(!r.some(i=>i.msg.includes('English residue')),'ctrl/not-found not residue');
+// glossary
+r=check('Open Settings','打开设定',{glossary:{Settings:'设置'}});
+assert.ok(r.some(i=>i.msg.includes('glossary term')),'glossary flagged');
+r=check('Open Settings','打开设置',{glossary:{Settings:'设置'}});
+assert.ok(!r.some(i=>i.msg.includes('glossary')),'glossary ok');
+// PO
+r=checkPo('msgid "Welcome {name}"\nmsgstr ""\n\nmsgid "Settings"\nmsgstr ""\n','msgid "Welcome {name}"\nmsgstr "欢迎 {user}"\n\nmsgid "Settings"\nmsgstr "設置"\n');
+assert.ok(r.some(i=>i.msg.includes('placeholder mismatch')),'po placeholder');
+assert.ok(r.some(i=>i.msg.includes('Traditional')),'po traditional');
+// CSV key,source,translation
+r=checkCsv('key,source,translation\nwelcome,"Welcome, {name}","欢迎，{user}"\nsettings,Settings,设置\n');
+assert.ok(r.some(i=>i.msg.includes('placeholder mismatch')),'csv placeholder');
+// single JSON scan: keys not scanned as English
+r=checkSingle('{"cart":{"legacy":"购物车"},"settings":"设置"}','json');
+assert.ok(!r.some(i=>i.msg.includes('English residue')),'single json keys not residue');
+r=checkSingle('{"settings":"設置"}','json');
+assert.ok(r.some(i=>i.msg.includes('Traditional')),'single json traditional');
+console.log('v0.4 tests passed.');
