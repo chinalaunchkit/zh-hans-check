@@ -18,7 +18,7 @@ CSV (`key,source,translation`), and plain text, one string per line.
 Scan one file, several files, or whole locale directories.
 Zero dependencies, runs offline, CI-friendly exit codes.
 
-![zh-hans-check demo](assets/demo.png)
+![zh-hans-check demo](demo.png)
 
 ## Quick start
 
@@ -95,7 +95,7 @@ $ zh-hans-check examples/source.txt examples/zh-hans.txt
 Exit code is `1` when any high/medium issue is found, so it drops straight
 into CI. Add `--json` for a machine-readable report, `--format markdown`
 for a PR-comment-ready report, `--format sarif` for GitHub Code Scanning,
-and `--allow=BrandName,ProductName` to allowlist English brand names so
+`--strict` to also fail on low/warning issues, and `--allow=BrandName,ProductName` to allowlist English brand names so
 they are not flagged as leftover English. A `.zh-hans-check.json` config
 file in the current directory is auto-loaded
 (`{"allow":["BrandName"],"glossary":{"Settings":"设置"}}`), and

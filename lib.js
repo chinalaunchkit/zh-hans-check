@@ -22,6 +22,7 @@ const OKPHRASES=["Not Found","Bad Request","Internal Server Error","Forbidden","
 // Common Traditional -> Simplified suggestions (suggestion only, never auto-fix;
 // one-to-many conversions are deliberately left without a suggestion).
 const TRADMAP={"設":"设","歡":"欢","檔":"档","場":"场","財":"财","務":"务","冊":"册","測":"测","試":"试","側":"侧","採":"采","購":"购","滄":"沧","廁":"厕","擋":"挡","蕩":"荡","紡":"纺","織":"织","槓":"杠","桿":"杆","門":"门","開":"开","關":"关","閉":"闭","頁":"页","選":"选","擇":"择","點":"点","擊":"击","輸":"输","刪":"删","儲":"储","載":"载","顯":"显","隱":"隐","編":"编","輯":"辑","檢":"检","視":"视","圖":"图","預":"预","覽":"览","發":"发","郵":"邮","帳":"账","號":"号","碼":"码","錄":"录","註":"注","買":"买","車":"车","訂":"订","單":"单","價":"价","錢":"钱","優":"优","會":"会","員":"员","積":"积","領":"领","兌":"兑","換":"换","歷":"历","語":"语","簡":"简","體":"体","國":"国","際":"际","區":"区","時":"时","間":"间","週":"周","謝":"谢","請":"请","問":"问","題":"题","幫":"帮","聯":"联","繫":"系","電":"电","話":"话","訊":"讯","備":"备","網":"网","絡":"络","連":"连","斷":"断","錯":"错","誤":"误","確":"确","認":"认","繼":"继","續":"续","啟":"启","動":"动","暫":"暂","頻":"频","樂":"乐","鏡":"镜","麥":"麦","風":"风","揚":"扬","聲":"声","螢":"荧","鍵":"键","盤":"盘","觸":"触","池":"池","藍":"蓝","無":"无","線":"线","飛":"飞","靜":"静","振":"振","響":"响","鈴":"铃","鬧":"闹","鐘":"钟","氣":"气","導":"导","廳":"厅","飯":"饭","機":"机","銀":"银","餘":"余","額":"额","轉":"转","據":"据","傳":"传","夾":"夹","權":"权","戶":"户","個":"个","資":"资","頭":"头","暱":"昵","稱":"称","簽":"签","於":"于","級":"级","裝":"装","卸":"卸","結":"结","內":"内","這":"这","裡":"里","麼":"么","為":"为","與":"与","將":"将","對":"对","從":"从","來":"来","過":"过","還":"还","進":"进","遠":"远","運":"运","達":"达","違":"违","遲":"迟","遷":"迁","遺":"遗","邊":"边","邏":"逻","郵":"邮","鄉":"乡","鄧":"邓","鄭":"郑","鄰":"邻","醫":"医","醬":"酱","釀":"酿","釋":"释","針":"针","釣":"钓","鈕":"钮","鈣":"钙","鈦":"钛","鈴":"铃","鉛":"铅","銀":"银","銅":"铜","銘":"铭","銳":"锐","銷":"销","鋁":"铝","鋅":"锌","鋒":"锋","鋼":"钢","錄":"录","錘":"锤","錢":"钱","錦":"锦","錫":"锡","錯":"错","鍊":"链","鍋":"锅","鍍":"镀","鍵":"键","鍾":"钟","鎖":"锁","鎮":"镇","鏡":"镜","鐵":"铁","鑄":"铸","鑰":"钥","長":"长","閃":"闪","閉":"闭","閑":"闲","間":"间","閣":"阁","閱":"阅","闊":"阔","闆":"板","關":"关","闡":"阐","陝":"陕","陣":"阵","陰":"阴","陳":"陈","陸":"陆","陽":"阳","隊":"队","階":"阶","際":"际","隨":"随","險":"险","隱":"隐","隸":"隶","隻":"只","雖":"虽","雙":"双","雜":"杂","雞":"鸡","離":"离","難":"难","雲":"云","霧":"雾","靈":"灵","靜":"静","靚":"靓","鞏":"巩","韌":"韧","韓":"韩","韻":"韵","頁":"页","頂":"顶","項":"项","順":"顺","須":"须","頌":"颂","預":"预","頑":"顽","頒":"颁","頓":"顿","領":"领","頭":"头","頰":"颊","頸":"颈","頻":"频","顆":"颗","額":"额","顏":"颜","願":"愿","類":"类","顧":"顾","顯":"显","風":"风","颱":"台","飄":"飘","飛":"飞","飯":"饭","飲":"饮","飼":"饲","飽":"饱","飾":"饰","餃":"饺","餅":"饼","養":"养","餓":"饿","餘":"余","館":"馆","饅":"馒","饋":"馈","饑":"饥","馬":"马","馮":"冯","馳":"驰","駐":"驻","駕":"驾","駛":"驶","駝":"驼","駿":"骏","騎":"骑","騙":"骗","騰":"腾","騷":"骚","驅":"驱","驕":"骄","驗":"验","驚":"惊","驛":"驿","驟":"骤","驢":"驴","體":"体","髒":"脏","髮":"发","鬆":"松","鬍":"胡","鬚":"须","鬥":"斗","鬧":"闹","鬱":"郁","魚":"鱼","魯":"鲁","鮮":"鲜","鯉":"鲤","鯊":"鲨","鯨":"鲸","鰻":"鳗","鱗":"鳞","鳥":"鸟","鳳":"凤","鳴":"鸣","鴨":"鸭","鴻":"鸿","鴿":"鸽","鵝":"鹅","鵬":"鹏","鶴":"鹤","鷹":"鹰","鹹":"咸","鹽":"盐","麗":"丽","麥":"麦","麵":"面","黃":"黄","點":"点","黨":"党","齊":"齐","齒":"齿","齡":"龄","龍":"龙","龜":"龟"};
+const stripBom=t=>String(t).replace(/^\uFEFF/,'');
 function checkPair(s,t,label,issues,allow,opts={}){
   if(s.trim()&&!t.trim()){issues.push({sev:"high",msg:`${label}: missing translation for "${s.trim()}"`});return}
   if(!t.trim())return;
@@ -34,16 +35,16 @@ function checkPair(s,t,label,issues,allow,opts={}){
   const trad=[...new Set([...t].filter(c=>TRADSET.has(c)))];
   if(trad.length)issues.push({sev:"medium",msg:`${label}: Traditional Chinese character(s) in Simplified text: ${trad.map(c=>TRADMAP[c]?c+"→"+TRADMAP[c]:c).join(" ")}`});
   if(s&&opts.glossary)for(const [term,zh] of Object.entries(opts.glossary)){
-    if(term&&zh&&s.toLowerCase().includes(term.toLowerCase())&&!t.includes(zh))
+    if(term&&zh&&new RegExp("(^|[^A-Za-z0-9_])"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^A-Za-z0-9_]|$)","i").test(s)&&!t.includes(zh))
       issues.push({sev:"medium",msg:`${label}: glossary term "${term}" should be "${zh}" but translation does not contain it: "${t.trim()}"`});
   }
   if(/[\u4e00-\u9fff][,.!?;:]/.test(t))issues.push({sev:"low",msg:`${label}: half-width punctuation after Chinese text — use full-width ，。！？`});
   let stripped=t; for(const p of OKPHRASES)stripped=stripped.split(p).join(" ");
-  stripped=stripped.replace(/https?:\/\/\S+/g,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\$\{[^}]*\}/g,"").replace(/\{\{[^}]*\}\}/g,"").replace(/%\{[^}]*\}/g,"").replace(/%\([^)]*\)[sdif]/g,"").replace(/\{[^}]*\}/g,"").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,"").replace(/<[^>]+>/g,"").replace(/\$[A-Za-z_][A-Za-z0-9_]*/g,"");
+  stripped=stripped.replace(/https?:\/\/\S+/g,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\$\{[^}]*\}/g,"").replace(/\{\{[^}]*\}\}/g,"").replace(/%\{[^}]*\}/g,"").replace(/%\([^)]*\)[sdif]/g,"").replace(/\{[^}]*\}/g,"").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,"").replace(/<[^>]+>/g,"").replace(/\$[A-Za-z_][A-Za-z0-9_]*/g,"").replace(/(^|[^A-Za-z0-9_]):[A-Za-z_][A-Za-z0-9_]*/g,"$1").replace(/\b[\w-]+\.(?:com|net|org|io|cn|co|dev|app)(?:\/\S*)?/gi,"");
   const eng=(stripped.match(/[A-Za-z][A-Za-z-]{1,}/g)||[]).filter(w=>!OKWORDS.has(w.toLowerCase())&&!allow.has(w.toLowerCase()));
   if(eng.length)issues.push({sev:"medium",msg:`${label}: possible untranslated English residue: ${[...new Set(eng)].join(", ")}`});
 }
-function check(srcText,tgtText,opts={}){
+function check(srcText,tgtText,opts={}){srcText=stripBom(srcText);tgtText=stripBom(tgtText);
  const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
  const src=trimLines(srcText.split("\n")), tgt=trimLines(tgtText.split("\n"));
  let issues=[];
@@ -60,7 +61,7 @@ function flatten(obj,prefix="",out={}){
  for(const [k,v] of Object.entries(obj)){
   const key=prefix?prefix+"."+k:k;
   if(v&&typeof v==="object"&&!Array.isArray(v))flatten(v,key,out);
-  else out[key]=Array.isArray(v)?v.join("\n"):String(v==null?"":v);
+  else out[key]=Array.isArray(v)?v.filter(x=>typeof x==="string").join("\n"):(typeof v==="string"?v:"");
  }
  return out;
 }
@@ -70,6 +71,7 @@ function stripLocaleRoot(obj){
  return obj;
 }
 function checkObject(srcObj,tgtObj,opts={}){
+ if(!srcObj||typeof srcObj!=='object'||!tgtObj||typeof tgtObj!=='object')return[{sev:'high',msg:'Locale file top level must be an object (or array) of strings.'}];
  const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
  if(opts.stripLocaleRoot){srcObj=stripLocaleRoot(srcObj);tgtObj=stripLocaleRoot(tgtObj)}
  const src=flatten(srcObj),tgt=flatten(tgtObj);
@@ -90,8 +92,8 @@ function checkObject(srcObj,tgtObj,opts={}){
 }
 function checkJson(srcText,tgtText,opts={}){
  let src,tgt;
- try{src=JSON.parse(srcText)}catch(e){return [{sev:"high",msg:"Source JSON does not parse: "+e.message}]}
- try{tgt=JSON.parse(tgtText)}catch(e){return [{sev:"high",msg:"Translation JSON does not parse: "+e.message}]}
+ try{src=JSON.parse(stripBom(srcText))}catch(e){return [{sev:"high",msg:"Source JSON does not parse: "+e.message}]}
+ try{tgt=JSON.parse(stripBom(tgtText))}catch(e){return [{sev:"high",msg:"Translation JSON does not parse: "+e.message}]}
  return checkObject(src,tgt,opts);
 }
 // Minimal YAML subset for locale files (Rails / vue-i18n style): nested
@@ -99,7 +101,8 @@ function checkJson(srcText,tgtText,opts={}){
 // scalars (| and >), lists of scalars, comments, anchors/aliases for
 // scalars. No dependencies. Not a general YAML parser.
 function parseYaml(text){
- const lines=text.replace(/\r\n?/g,"\n").split("\n");
+ const lines=stripBom(text).replace(/\r\n?/g,"\n").split("\n");
+ if(lines.some(l=>/^\t|^ +\t/.test(l)))throw new Error("tab indentation is not valid YAML; use spaces");
  const anchors={};
  let i=0;
  function stripComment(s){
@@ -153,9 +156,14 @@ function parseYaml(text){
     const item=content.slice(1).trim();
     i++;
     if(item===""||/^[^\s:][^:]*:(\s|$)/.test(item)){
-     // list of mappings: rewind one synthetic line is complex; treat nested block
-     const nested=item?parseBlock(indent+2):parseBlock(indent+1);
-     list.push(item?Object.assign({},nested):nested);
+     if(!item){list.push(parseBlock(indent+1))}
+     else{
+      const mm=item.match(/^([^:]+?):(?:\s+(.*))?$/);
+      const first={};const rest=(mm[2]||"").trim();
+      first[mm[1].trim()]=rest===""?parseBlock(indent+3):scalar(rest);
+      const nested=parseBlock(indent+2);
+      list.push(Object.assign(first,(nested&&typeof nested==="object"&&!Array.isArray(nested))?nested:{}));
+     }
     }else list.push(scalar(item));
     continue;
    }
@@ -204,30 +212,38 @@ function checkYaml(srcText,tgtText,opts={}){
 // --- v0.4: PO, CSV, single-file scan ---
 function poString(raw){try{return JSON.parse(raw)}catch(e){return raw.slice(1,-1).replace(/\\n/g,"\n").replace(/\\"/g,'"')}}
 function parsePo(text){
- const entries={};let cur=null,field=null;
- const flush=()=>{if(cur&&cur.msgid){const key=(cur.msgctxt?cur.msgctxt+"|":"")+cur.msgid;entries[key]=cur.msgstr||""}cur=null;field=null};
- for(const line of text.replace(/\r\n?/g,"\n").split("\n")){
+ const entries={};let cur=null,field=null;const fuzzy=new Set(),dups=new Set(),forms={};
+ const flush=()=>{if(cur&&cur.msgid){const key=(cur.msgctxt?cur.msgctxt+"|":"")+cur.msgid;if(key in entries)dups.add(key);entries[key]=cur.msgstr||"";forms[key]=cur.forms||[cur.msgstr||""];if(cur.fuzzy)fuzzy.add(key)}cur=null;field=null};
+ for(const line of stripBom(text).replace(/\r\n?/g,"\n").split("\n")){
   const t=line.trim();
   if(!t){flush();continue}
-  if(t.startsWith("#"))continue;
+  if(t.startsWith("#")){if(/^#,.*\bfuzzy\b/.test(t)){if(!cur)cur={};cur.fuzzy=true}continue}
   let m;
   if(m=t.match(/^msgctxt\s+(".*")$/)){if(!cur)cur={};cur.msgctxt=poString(m[1]);field="msgctxt"}
   else if(m=t.match(/^msgid_plural\s+(".*")$/)){if(!cur)cur={};cur.msgid_plural=poString(m[1]);field="msgid_plural"}
   else if(m=t.match(/^msgid\s+(".*")$/)){if(cur&&cur.msgid!==undefined)flush();if(!cur)cur={};cur.msgid=poString(m[1]);field="msgid"}
-  else if(m=t.match(/^msgstr(?:\[\d+\])?\s+(".*")$/)){if(!cur)cur={};if(!cur.msgstr)cur.msgstr=poString(m[1]);field="msgstr"}
-  else if(m=t.match(/^(".*")$/)&&cur&&field){cur[field]=(cur[field]||"")+poString(m[1])}
+  else if(m=t.match(/^msgstr(?:\[(\d+)\])?\s+(".*")$/)){if(!cur)cur={};cur.forms=cur.forms||[];const idx=m[1]===undefined?0:+m[1];cur.forms[idx]=poString(m[2]);if(!cur.msgstr)cur.msgstr=cur.forms[idx];field="msgstr";cur.formIdx=idx}
+  else if(m=t.match(/^(".*")$/)&&cur&&field){cur[field]=(cur[field]||"")+poString(m[1]);if(field==="msgstr"&&cur.forms)cur.forms[cur.formIdx||0]=(cur.forms[cur.formIdx||0]||"")+poString(m[1])}
  }
- flush();return entries;
+ flush();entries.__fuzzy=[...fuzzy];entries.__dups=[...dups];entries.__forms=forms;return entries;
 }
 function checkPo(srcText,tgtText,opts={}){
  const src=parsePo(srcText),tgt=parsePo(tgtText);
+ const meta={fuzzy:tgt.__fuzzy||[],dups:tgt.__dups||[],forms:tgt.__forms||{}};
+ delete src.__fuzzy;delete src.__dups;delete src.__forms;delete tgt.__fuzzy;delete tgt.__dups;delete tgt.__forms;
  // PO keys are the source strings themselves; checkObject compares by key.
  const srcObj={};for(const k of Object.keys(src))srcObj[k]=k.includes("|")?k.split("|").slice(1).join("|"):k;
- return checkObject(srcObj,tgt,opts);
+ const issues=checkObject(srcObj,tgt,opts);
+ for(const k of meta.dups)issues.push({sev:"warning",msg:`Key "${k}": duplicate PO entry, last one wins.`});
+ for(const k of meta.fuzzy)issues.push({sev:"warning",msg:`Key "${k}": PO entry marked fuzzy (unreviewed translation).`});
+ for(const [k,fs] of Object.entries(meta.forms))if(fs.length>1)fs.forEach((f,idx)=>{const srcStr=k.includes("|")?k.split("|").slice(1).join("|"):k;
+   if(!f.trim())issues.push({sev:"high",msg:`Key "${k}": missing translation in plural form msgstr[${idx}].`});
+   else if(placeholders(srcStr)!==placeholders(f))issues.push({sev:"high",msg:`Key "${k}": placeholder mismatch in plural form msgstr[${idx}] — source [${placeholders(srcStr)||"none"}], translation [${placeholders(f)||"none"}].`});});
+ return issues;
 }
 function parseCsvRows(text){
  const rows=[];let row=[],cell="",q=false;
- const s=text.replace(/\r\n?/g,"\n");
+ const s=stripBom(text).replace(/\r\n?/g,"\n");
  for(let i=0;i<s.length;i++){const c=s[i];
   if(q){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
   else if(c==='"')q=true;
@@ -250,23 +266,24 @@ function parseCsv(text){
    else if(c==="source"||c==="en"||c==="english")si=i;
    else if(["translation","zh","zh-hans","zh-cn","target"].includes(c))ti=i;
  })}
- const src={},tgt={};
+ const src={},tgt={},dups=[];
  for(let r=start;r<rows.length;r++){const row=rows[r];
   let k,s,t;
   if(isHead){k=ki>=0?row[ki]:"";s=si>=0?row[si]:"";t=ti>=0?row[ti]:row[row.length-1]}
   else if(row.length>=3){k=row[0];s=row[1];t=row[2]}
   else if(row.length===2){k=row[0];s="";t=row[1]}
   else continue;
-  const key=(k&&k.trim())?k.trim():(s||"").trim();if(!key)continue;
+  const key=(k&&k.trim())?k.trim():(s||"").trim();if(!key)continue;if(key in tgt)dups.push(key);
   if(s!==undefined&&s!=="")src[key]=s;
   tgt[key]=t||"";
  }
- return{src,tgt};
+ return{src,tgt,dups};
 }
 function checkCsv(srcText,tgtText,opts={}){
- if(tgtText===undefined||tgtText===null){const {src,tgt}=parseCsv(srcText);
-   if(Object.keys(src).length)return checkObject(src,tgt,opts);
-   return checkSingleObject(tgt,opts);}
+ if(tgtText===undefined||tgtText===null){const {src,tgt,dups}=parseCsv(srcText);
+   const issues=Object.keys(src).length?checkObject(src,tgt,opts):checkSingleObject(tgt,opts);
+   for(const k of dups||[])issues.push({sev:"warning",msg:`Key "${k}": duplicate CSV row, last one wins.`});
+   return issues;}
  const a=parseCsv(srcText),b=parseCsv(tgtText);
  const srcObj=Object.keys(a.src).length?a.src:a.tgt;
  return checkObject(srcObj,b.tgt,opts);
@@ -283,9 +300,9 @@ function checkSingleObject(obj,opts={}){
 // mistaken for untranslated English.
 function checkSingle(text,format,opts={}){
  try{
-  if(format==="json")return checkSingleObject(JSON.parse(text),opts);
+  if(format==="json")return checkSingleObject(JSON.parse(stripBom(text)),opts);
   if(format==="yaml")return checkSingleObject(stripLocaleRoot(parseYaml(text)),opts);
-  if(format==="po")return checkSingleObject(parsePo(text),opts);
+  if(format==="po"){const e=parsePo(text);delete e.__fuzzy;delete e.__dups;delete e.__forms;return checkSingleObject(e,opts)}
   if(format==="csv"){const {src,tgt}=parseCsv(text);
     return Object.keys(src).length?checkObject(src,tgt,opts):checkSingleObject(tgt,opts)}
  }catch(e){return[{sev:"high",msg:"File does not parse as "+format+": "+e.message}]}
