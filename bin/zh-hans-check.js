@@ -96,6 +96,10 @@ try{
     const list=walk(files[0]);
     if(!list.length){console.error('Error: no locale files found in '+files[0]);process.exit(2)}
     for(const rel of list)merge(checkSingle(fs.readFileSync(path.join(files[0],rel),'utf8'),formatOf(rel),opts),rel);
+  }else if(files.length===2&&formatOf(files[0])!==formatOf(files[1])&&formatOf(files[0])!=='text'&&formatOf(files[1])!=='text'){
+    // Two translation files in different formats (e.g. zh-Hans.json + zh-CN.yml)
+    // cannot be a source/translation pair — scan each one on its own.
+    for(const f of files)merge(checkSingle(fs.readFileSync(f,'utf8'),formatOf(f),opts),f);
   }else if(files.length===2){
     merge(checkPairFiles(files[0],files[1]));
   }else if(files.length===1){
