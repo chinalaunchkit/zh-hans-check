@@ -17,17 +17,19 @@ function placeholders(s){
  return out.sort().join(" ")}
 function htmlTags(s){return (s.match(/<\/?([A-Za-z][A-Za-z0-9-]*)/g)||[]).map(x=>x.replace(/[<>/]/g,"").toLowerCase()).sort().join(" ")}
 function trimLines(a){while(a.length&&!a[a.length-1].trim())a.pop();return a}
-const OKWORDS=new Set(["app","pdf","api","url","ok","ai","ios","android","windows","mac","macos","google","apple","microsoft","wifi","usb","html","css","json","csv","id","ip","tv","pc","qr","sms","email","github","youtube","facebook","instagram","twitter","linkedin","whatsapp","wechat","alipay","paypal","stripe","visa","mastercard","pro","plus","max","mini","ultra","lite","beta","alpha","vip","gps","nfc","bluetooth","hdmi","cpu","gpu","ram","ssd","led","oled","usb-c","type-c","wi-fi","e-mail","online","offline","web","http","https","www","com","net","org","io","ai-powered","ctrl","shift","alt","enter","esc","escape","tab","cmd","command","option","fn","home","end","pageup","pagedown","insert","backspace","caps","lock","sdk","cli","ui","ux","os","xml","yaml","yml","svg","png","jpg","jpeg","gif","mp4","zip","utf-8","ascii","unicode","emoji","markdown","npm","node","javascript","typescript","python","java","linux","chrome","safari","firefox","edge","bluetooth","ethernet","vpn","dns","ssl","tls","oauth","jwt","sql","css3","html5"]);
-const OKPHRASES=["Not Found","Bad Request","Internal Server Error","Forbidden","Unauthorized","Service Unavailable","Gateway Timeout","Ctrl+S","Ctrl+C","Ctrl+V","Ctrl+X","Ctrl+Z"];
+const OKWORDS=new Set(["app","pdf","api","url","ok","ai","ios","android","windows","mac","macos","google","apple","microsoft","wifi","usb","html","css","json","csv","id","ip","tv","pc","qr","sms","email","github","youtube","facebook","instagram","twitter","linkedin","whatsapp","wechat","alipay","paypal","stripe","visa","mastercard","pro","plus","max","mini","ultra","lite","beta","alpha","vip","gps","nfc","bluetooth","hdmi","cpu","gpu","ram","ssd","led","oled","usb-c","type-c","wi-fi","e-mail","online","offline","web","http","https","www","com","net","org","io","ai-powered","ctrl","shift","alt","enter","esc","escape","tab","cmd","command","option","fn","home","end","pageup","pagedown","insert","backspace","caps","lock","sdk","cli","ui","ux","os","xml","yaml","yml","svg","png","jpg","jpeg","gif","mp4","zip","utf-8","ascii","unicode","emoji","markdown","npm","node","javascript","typescript","python","java","linux","chrome","safari","firefox","edge","bluetooth","ethernet","vpn","dns","ssl","tls","oauth","jwt","sql","css3","html5","anthropic","openai","zlib","iphone","ipad","macbook","airpods","docker","kubernetes","gitlab","bitbucket","yarn","pnpm","webpack","vite","react","vue","angular","svelte","ubuntu","debian","fedora","playstation","xbox","nintendo","steam","spotify","netflix","amazon","ebay","shopify","wordpress","slack","discord","telegram","signal","zoom","notion","figma","canva","adobe","photoshop","excel","word","powerpoint","outlook","teams","onedrive","dropbox","icloud","opera","brave","tiktok","reddit","twitch","pinterest","snapchat","store","play"]);
+const OKPHRASES=["App Store","Google Play","Microsoft Store","Play Store","Galaxy Store","Huawei AppGallery","Not Found","Bad Request","Internal Server Error","Forbidden","Unauthorized","Service Unavailable","Gateway Timeout","Ctrl+S","Ctrl+C","Ctrl+V","Ctrl+X","Ctrl+Z"];
 // Common Traditional -> Simplified suggestions (suggestion only, never auto-fix;
 // one-to-many conversions are deliberately left without a suggestion).
 const TRADMAP={"設":"设","歡":"欢","檔":"档","場":"场","財":"财","務":"务","冊":"册","測":"测","試":"试","側":"侧","採":"采","購":"购","滄":"沧","廁":"厕","擋":"挡","蕩":"荡","紡":"纺","織":"织","槓":"杠","桿":"杆","門":"门","開":"开","關":"关","閉":"闭","頁":"页","選":"选","擇":"择","點":"点","擊":"击","輸":"输","刪":"删","儲":"储","載":"载","顯":"显","隱":"隐","編":"编","輯":"辑","檢":"检","視":"视","圖":"图","預":"预","覽":"览","發":"发","郵":"邮","帳":"账","號":"号","碼":"码","錄":"录","註":"注","買":"买","車":"车","訂":"订","單":"单","價":"价","錢":"钱","優":"优","會":"会","員":"员","積":"积","領":"领","兌":"兑","換":"换","歷":"历","語":"语","簡":"简","體":"体","國":"国","際":"际","區":"区","時":"时","間":"间","週":"周","謝":"谢","請":"请","問":"问","題":"题","幫":"帮","聯":"联","繫":"系","電":"电","話":"话","訊":"讯","備":"备","網":"网","絡":"络","連":"连","斷":"断","錯":"错","誤":"误","確":"确","認":"认","繼":"继","續":"续","啟":"启","動":"动","暫":"暂","頻":"频","樂":"乐","鏡":"镜","麥":"麦","風":"风","揚":"扬","聲":"声","螢":"荧","鍵":"键","盤":"盘","觸":"触","池":"池","藍":"蓝","無":"无","線":"线","飛":"飞","靜":"静","振":"振","響":"响","鈴":"铃","鬧":"闹","鐘":"钟","氣":"气","導":"导","廳":"厅","飯":"饭","機":"机","銀":"银","餘":"余","額":"额","轉":"转","據":"据","傳":"传","夾":"夹","權":"权","戶":"户","個":"个","資":"资","頭":"头","暱":"昵","稱":"称","簽":"签","於":"于","級":"级","裝":"装","卸":"卸","結":"结","內":"内","這":"这","裡":"里","麼":"么","為":"为","與":"与","將":"将","對":"对","從":"从","來":"来","過":"过","還":"还","進":"进","遠":"远","運":"运","達":"达","違":"违","遲":"迟","遷":"迁","遺":"遗","邊":"边","邏":"逻","郵":"邮","鄉":"乡","鄧":"邓","鄭":"郑","鄰":"邻","醫":"医","醬":"酱","釀":"酿","釋":"释","針":"针","釣":"钓","鈕":"钮","鈣":"钙","鈦":"钛","鈴":"铃","鉛":"铅","銀":"银","銅":"铜","銘":"铭","銳":"锐","銷":"销","鋁":"铝","鋅":"锌","鋒":"锋","鋼":"钢","錄":"录","錘":"锤","錢":"钱","錦":"锦","錫":"锡","錯":"错","鍊":"链","鍋":"锅","鍍":"镀","鍵":"键","鍾":"钟","鎖":"锁","鎮":"镇","鏡":"镜","鐵":"铁","鑄":"铸","鑰":"钥","長":"长","閃":"闪","閉":"闭","閑":"闲","間":"间","閣":"阁","閱":"阅","闊":"阔","闆":"板","關":"关","闡":"阐","陝":"陕","陣":"阵","陰":"阴","陳":"陈","陸":"陆","陽":"阳","隊":"队","階":"阶","際":"际","隨":"随","險":"险","隱":"隐","隸":"隶","隻":"只","雖":"虽","雙":"双","雜":"杂","雞":"鸡","離":"离","難":"难","雲":"云","霧":"雾","靈":"灵","靜":"静","靚":"靓","鞏":"巩","韌":"韧","韓":"韩","韻":"韵","頁":"页","頂":"顶","項":"项","順":"顺","須":"须","頌":"颂","預":"预","頑":"顽","頒":"颁","頓":"顿","領":"领","頭":"头","頰":"颊","頸":"颈","頻":"频","顆":"颗","額":"额","顏":"颜","願":"愿","類":"类","顧":"顾","顯":"显","風":"风","颱":"台","飄":"飘","飛":"飞","飯":"饭","飲":"饮","飼":"饲","飽":"饱","飾":"饰","餃":"饺","餅":"饼","養":"养","餓":"饿","餘":"余","館":"馆","饅":"馒","饋":"馈","饑":"饥","馬":"马","馮":"冯","馳":"驰","駐":"驻","駕":"驾","駛":"驶","駝":"驼","駿":"骏","騎":"骑","騙":"骗","騰":"腾","騷":"骚","驅":"驱","驕":"骄","驗":"验","驚":"惊","驛":"驿","驟":"骤","驢":"驴","體":"体","髒":"脏","髮":"发","鬆":"松","鬍":"胡","鬚":"须","鬥":"斗","鬧":"闹","鬱":"郁","魚":"鱼","魯":"鲁","鮮":"鲜","鯉":"鲤","鯊":"鲨","鯨":"鲸","鰻":"鳗","鱗":"鳞","鳥":"鸟","鳳":"凤","鳴":"鸣","鴨":"鸭","鴻":"鸿","鴿":"鸽","鵝":"鹅","鵬":"鹏","鶴":"鹤","鷹":"鹰","鹹":"咸","鹽":"盐","麗":"丽","麥":"麦","麵":"面","黃":"黄","點":"点","黨":"党","齊":"齐","齒":"齿","齡":"龄","龍":"龙","龜":"龟"};
 const stripBom=t=>String(t).replace(/^\uFEFF/,'');
+function numbersIn(x){const y=x.replace(/\$\{[^}]*\}/g," ").replace(/\{\{[^}]*\}\}/g," ").replace(/\{[^}]*\}/g," ").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g," ").replace(/<[^>]+>/g," ");return (y.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)||[]).map(n=>String(parseFloat(n.replace(/,/g,"")))).sort()}
 function checkPair(s,t,label,issues,allow,opts={}){
   if(s.trim()&&!t.trim()){issues.push({sev:"high",msg:`${label}: missing translation for "${s.trim()}"`});return}
   if(!t.trim())return;
   if(s.trim()&&placeholders(s)!==placeholders(t))issues.push({sev:"high",msg:`${label}: placeholder mismatch — source [${placeholders(s)||"none"}], translation [${placeholders(t)||"none"}]. This can break formatting at runtime.`});
   if(s.trim()&&htmlTags(s)!==htmlTags(t))issues.push({sev:"medium",msg:`${label}: HTML tag mismatch — source [${htmlTags(s)||"none"}], translation [${htmlTags(t)||"none"}].`});
+    if(s.trim()){const sn=numbersIn(s),tn=numbersIn(t);const zhNum=/[零一二三四五六七八九十百千万亿两]/.test(t);if(sn.length&&tn.length&&sn.join(" ")!==tn.join(" "))issues.push({sev:"medium",msg:`${label}: number/date mismatch — source [${sn.join(", ")}], translation [${tn.join(", ")}].`});else if(sn.length&&!tn.length&&!zhNum)issues.push({sev:"medium",msg:`${label}: number/date mismatch — source [${sn.join(", ")}], translation [none].`})}
   const identical=!!(s.trim()&&s.trim()===t.trim()&&/[A-Za-z]{3,}/.test(s)&&/\s/.test(s.trim()));
   if(identical)issues.push({sev:"medium",msg:`${label}: translation is identical to source — possibly untranslated: "${s.trim()}"`});
   const nl=x=>(x.match(/\\n|\n/g)||[]).length;
@@ -40,18 +42,23 @@ function checkPair(s,t,label,issues,allow,opts={}){
       issues.push({sev:"medium",msg:`${label}: glossary term "${term}" should be "${zh}" but translation does not contain it: "${t.trim()}"`});
   }
   if(/[\u4e00-\u9fff][,.!?;:]/.test(t))issues.push({sev:"low",msg:`${label}: half-width punctuation after Chinese text — use full-width ，。！？`});
+  if(opts.forbidden)for(const f of opts.forbidden)if(f&&t.includes(f))issues.push({sev:"medium",msg:`${label}: forbidden term "${f}" appears in translation: "${t.trim()}"`});
+  if(opts.style&&opts.style.pronoun==="你"&&/您/.test(t))issues.push({sev:"low",msg:`${label}: style rule says address user as 你, but translation uses 您: "${t.trim()}"`});
+  if(opts.style&&opts.style.pronoun==="您"&&/(^|[^们])你/.test(t))issues.push({sev:"low",msg:`${label}: style rule says address user as 您, but translation uses 你: "${t.trim()}"`});
   let stripped=t; for(const p of OKPHRASES)stripped=stripped.split(p).join(" ");
+  if(opts.allowPhrases)for(const p of [...opts.allowPhrases].sort((a,b)=>b.length-a.length))stripped=stripped.split(p).join(" ");
   stripped=stripped.replace(/https?:\/\/\S+/g,"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/\$\{[^}]*\}/g,"").replace(/\{\{[^}]*\}\}/g,"").replace(/%\{[^}]*\}/g,"").replace(/%\([^)]*\)[sdif]/g,"").replace(/\{[^}]*\}/g,"").replace(/%(?:\d+\$)?[-+0,#]*\d*(?:\.\d+)?[sdifFeEgGxXoc@]/g,"").replace(/<[^>]+>/g,"").replace(/\$[A-Za-z_][A-Za-z0-9_]*/g,"").replace(/(^|[^A-Za-z0-9_]):[A-Za-z_][A-Za-z0-9_]*/g,"$1").replace(/\b[\w-]+\.(?:com|net|org|io|cn|co|dev|app)(?:\/\S*)?/gi,"");
   const eng=(stripped.match(/[A-Za-z][A-Za-z-]{1,}/g)||[]).filter(w=>!OKWORDS.has(w.toLowerCase())&&!allow.has(w.toLowerCase()));
   if(eng.length&&!identical)issues.push({sev:"medium",msg:`${label}: possible untranslated English residue: ${[...new Set(eng)].join(", ")}`});
 }
-function check(srcText,tgtText,opts={}){srcText=stripBom(srcText);tgtText=stripBom(tgtText);
+function normOpts(opts={}){const allow=opts.allow||[];return{...opts,allow:allow.filter(x=>!x.startsWith("!")),forbidden:[...(opts.forbidden||[]),...allow.filter(x=>x.startsWith("!")).map(x=>x.slice(1))],allowPhrases:allow.filter(x=>/\s/.test(x))}}
+function check(srcText,tgtText,opts={}){opts=normOpts(opts);srcText=stripBom(srcText);tgtText=stripBom(tgtText);
  const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
  const src=trimLines(srcText.split("\n")), tgt=trimLines(tgtText.split("\n"));
  let issues=[];
- if(!tgt.some(x=>x.trim()))return [{sev:"prompt",msg:"No translation strings found — nothing to check."}];
+ if(!tgt.some(x=>x.trim())&&!src.some(x=>x.trim()))return [{sev:"prompt",msg:"No translation strings found — nothing to check."}];
  if(!src.some(x=>x.trim()))issues.push({sev:"warning",msg:"No source strings — placeholder and consistency checks skipped; translation scanned only."});
- else if(src.length!==tgt.length)issues.push({sev:"warning",msg:`Line counts differ — ${src.length} source vs ${tgt.length} translation. Lines are compared in order.`});
+ else if(src.length!==tgt.length&&tgt.some(x=>x.trim()))issues.push({sev:"warning",msg:`Line counts differ — ${src.length} source vs ${tgt.length} translation. Lines are compared in order.`});
  const n=Math.max(src.length,tgt.length);
  for(let i=0;i<n;i++)checkPair(src[i]||"",tgt[i]||"",`Line ${i+1}`,issues,allow,opts);
  const seen={};
@@ -71,7 +78,7 @@ function stripLocaleRoot(obj){
  if(keys.length===1&&obj[keys[0]]&&typeof obj[keys[0]]==="object"&&!Array.isArray(obj[keys[0]]))return obj[keys[0]];
  return obj;
 }
-function checkObject(srcObj,tgtObj,opts={}){
+function checkObject(srcObj,tgtObj,opts={}){opts=normOpts(opts);
  if(!srcObj||typeof srcObj!=='object'||!tgtObj||typeof tgtObj!=='object')return[{sev:'high',msg:'Locale file top level must be an object (or array) of strings.'}];
  const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
  if(opts.stripLocaleRoot){srcObj=stripLocaleRoot(srcObj);tgtObj=stripLocaleRoot(tgtObj)}
@@ -289,7 +296,7 @@ function checkCsv(srcText,tgtText,opts={}){
  const srcObj=Object.keys(a.src).length?a.src:a.tgt;
  return checkObject(srcObj,b.tgt,opts);
 }
-function checkSingleObject(obj,opts={}){
+function checkSingleObject(obj,opts={}){opts=normOpts(opts);
  const allow=new Set((opts.allow||[]).map(x=>x.toLowerCase()));
  const flat=flatten(obj);let issues=[];
  for(const k of Object.keys(flat))checkPair("",flat[k],`Key "${k}"`,issues,allow,opts);
