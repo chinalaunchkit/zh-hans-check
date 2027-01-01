@@ -149,6 +149,36 @@ jobs:
 - **Glossary terms** (medium, `--glossary`) — agreed translations
   (Settings → 设置） actually used wherever the source term appears.
 
+## Your project glossary and style rules
+
+Every project has fixed wording: brand and product names that must stay in English, names that must never be translated, and agreed Chinese translations for key terms. Put those decisions in one small JSON file and the checker will respect them — allowlisted brand names are not flagged as leftover English, and agreed translations are checked wherever the source term appears.
+
+| Category | Where it goes | Notes |
+| --- | --- | --- |
+| Brand, product and company names | `allow` | Kept in English, not flagged as residue |
+| Character, place, item and skill names | `allow` | For games and fiction: names that stay untranslated |
+| Feature and plan names | `allow` | Your own feature/plan names, exactly as users see them |
+| Technical terms and file formats | `allow` | Terms your users expect in English |
+| Units, currency and date formats | `style` | Record how units, currency and dates should look |
+| Legal terms and trademarks | `allow` | Wording that must not be altered |
+| Keyboard shortcuts and code | `allow` | Shortcuts, commands and identifiers |
+| People names and URLs | `allow` | Names and addresses that stay as they are |
+| Agreed translations | `glossary` | Source term to agreed Chinese translation, checked in use |
+| Forbidden terms | `allow` with `!` prefix | `"!OldBrandName"` flags the old name if it appears |
+| Style rules | `style` | Pronoun 你/您， punctuation, numerals, date format and tone |
+
+Copy this example and edit it for your project:
+
+```json
+{"allow":["Anthropic","zlib","iPhone","Docker","Kaelith","!OldBrandName"],"glossary":{"Settings":"设置","Workspace":"工作区","Checkout":"结账"},"style":{"pronoun":"你","punctuation":"full","numbers":"arabic","date":"YYYY-MM-DD","tone":"casual, friendly, short sentences"}}
+```
+
+Use it from the CLI with `--config=glossary.json`, or name the file `.zh-hans-check.json` in the current directory and it is auto-loaded. You can also pass extra allowlisted words inline with `--allow=BrandName,ProductName`. Note that `--glossary=glossary.json` expects a flat term map (for example `{"Settings":"设置"}`), while `--config` takes the full `allow` / `glossary` / `style` file above.
+
+The same file can be sent with a paid review order so the human reviewer follows your wording, and it can be used in the free web checker at https://chinalaunchkit.com/checker.html . The `tone` note is recorded for the human reviewer; tone is not machine-judged.
+
+What is enforced: allowlisted words and phrases, glossary terms, forbidden `!` terms and the 你/您 pronoun rule are checked by the CLI. The punctuation, numbers and date style entries are recorded in the file (the web checker enforces them), so one file carries the whole agreement.
+
 ## A tool can't hear how you sound
 
 This checker catches mechanical bugs. It can't tell you that a grammatically
