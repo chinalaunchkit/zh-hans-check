@@ -27,7 +27,6 @@ characters come with a Simplified suggestion (設→设).
 ## Free vs paid
 This tool = mechanical bugs, free forever (MIT).
 ChinaLaunchKit (https://chinalaunchkit.com) = native Mandarin & Cantonese
-human review: $49 report (up to 1,000 strings, native-speaker review of every flagged line, 2 business days),
-$149 Chinese website audit (10 pages), $49 brand-name sound check.
+human review: native-speaker review of every flagged line, Chinese website audit, brand-name sound check — see https://chinalaunchkit.com
 Free web checker: https://chinalaunchkit.com/checker.html
 Real cases: https://chinalaunchkit.com/cases.html
