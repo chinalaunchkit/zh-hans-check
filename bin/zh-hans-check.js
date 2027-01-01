@@ -135,7 +135,7 @@ if(format==='json'){
     issues.forEach(i=>console.log(`| ${i.sev} | ${i.msg.replace(/\|/g,'\\|')} |`));
     console.log(`\n${summary()}`);
   }
-  console.log('\nNative-speaker review of flagged lines ($29): https://chinalaunchkit.com/checker.html');
+  console.log('\nNative-speaker review of flagged lines ($49): https://chinalaunchkit.com/checker.html');
 }else if(!issues.length){
   console.log('✓ No issues found.');
   if(coverage)console.log(`Coverage: ${coverage.translatedKeys}/${coverage.totalKeys} keys (${coverage.percent}%)`);
@@ -144,6 +144,6 @@ if(format==='json'){
   issues.forEach(i=>console.log(`${icon[i.sev]||i.sev}  ${i.msg}`));
   console.log(`\n${summary()}`);
   if(coverage)console.log(`Coverage: ${coverage.translatedKeys}/${coverage.totalKeys} keys (${coverage.percent}%)`);
-  console.log('Want a native speaker to review the flagged lines? $29 report (up to 1,000 strings): https://chinalaunchkit.com/checker.html');
+  console.log('Want a native speaker to review the flagged lines? $49 report (up to 1,000 strings): https://chinalaunchkit.com/checker.html');
 }
 process.exit(issues.some(i=>i.sev==='high'||i.sev==='medium'||(strict&&(i.sev==='low'||i.sev==='warning')))?1:0);
