@@ -90,7 +90,7 @@ $ zh-hans-check examples/source.txt examples/zh-hans.txt
 ✖ HIGH    Line 4: missing translation for "Delete account"
 
 6 issue(s): 2 high · 2 medium · 1 low · 1 warning
-Want a native speaker to review the flagged lines? $49 report (up to 1,000 strings): https://chinalaunchkit.com/checker.html
+Want a native speaker to review the flagged lines? See https://chinalaunchkit.com/checker.html
 ```
 
 Exit code is `1` when any high/medium issue is found, so it drops straight
@@ -154,14 +154,14 @@ jobs:
 This checker catches mechanical bugs. It can't tell you that a grammatically
 correct sentence sounds wrong, rude, or machine-translated to a native ear.
 
-For that, ChinaLaunchKit offers a **$49 full-file report**: your whole string
+For that, ChinaLaunchKit offers a **full-file report**: your whole string
 file (up to 1,000 strings) checked, with a native Mandarin & Cantonese
 speaker reviewing every flagged line, back within 2 business days.
-→ [Get the $49 full-file report](https://chinalaunchkit.com/checker.html)
+→ [Get the full-file report](https://chinalaunchkit.com/checker.html)
 
 | | This free checker | ChinaLaunchKit paid review |
 |---|---|---|
-| Price | Free, MIT, offline | $49 report · $149 website audit (10 pages) · $49 brand-name sound check |
+| Price | Free, MIT, offline | See chinalaunchkit.com |
 | Catches | Missing keys, placeholder breaks, Traditional characters, leftover English | Tone, rudeness, machine-translated feel, wrong-but-grammatical wording |
 | Who judges | Rules in code | Native Mandarin & Cantonese speaker |
 | Best for | Every PR / CI run | Before a public launch, or when you can't read the Chinese yourself |
